@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-11-24">
+
+<title>Models for the CITF emails – CITF Emails Analysis</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-0b10f4a090abded817b2fe5f069b6edb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style type="text/css">
+p {
+  text-align: justify !important;
+}
+</style>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../../notes/models/index.html">Models for the CITF Emails</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-center sidebar-header">
+      <a href="../../index.html" class="sidebar-logo-link">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../topic-modelling/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Topic Modelling</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../research-protocol/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Research Protocol</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Corpus</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../corpus/tests/zoning/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Zoning</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Coding</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Rhetoric</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../coding/rhetoric/tests/docuscope/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DocuScope Assessment</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/models/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Models for the CITF Emails</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/rhetorical-groups/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Deriving Rhetorical Groups from Linguistic Features</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/study-design/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Study Design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/relating-rhetoric-to-functions/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relating Rhetoric to Functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/shift-to-supervised/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Shifting to Supervised Topic Assignment</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
+  <li><a href="#sec-corpus" id="toc-sec-corpus" class="nav-link" data-scroll-target="#sec-corpus"><span class="header-section-number">2</span> Preparing the corpus</a>
+  <ul class="collapse">
+  <li><a href="#threading" id="toc-threading" class="nav-link" data-scroll-target="#threading"><span class="header-section-number">2.1</span> Threading</a>
+  <ul class="collapse">
+  <li><a href="#sentence-bert" id="toc-sentence-bert" class="nav-link" data-scroll-target="#sentence-bert">Sentence-BERT</a></li>
+  <li><a href="#conversation-disentanglement" id="toc-conversation-disentanglement" class="nav-link" data-scroll-target="#conversation-disentanglement">Conversation disentanglement</a></li>
+  </ul></li>
+  <li><a href="#zoning" id="toc-zoning" class="nav-link" data-scroll-target="#zoning"><span class="header-section-number">2.2</span> Zoning</a>
+  <ul class="collapse">
+  <li><a href="#chipmunk" id="toc-chipmunk" class="nav-link" data-scroll-target="#chipmunk">Chipmunk</a></li>
+  <li><a href="#okapi" id="toc-okapi" class="nav-link" data-scroll-target="#okapi">Okapi</a></li>
+  <li><a href="#quagga" id="toc-quagga" class="nav-link" data-scroll-target="#quagga">Quagga</a></li>
+  </ul></li>
+  <li><a href="#segmentation" id="toc-segmentation" class="nav-link" data-scroll-target="#segmentation"><span class="header-section-number">2.3</span> Segmentation</a>
+  <ul class="collapse">
+  <li><a href="#sat-and-the-spacy-sentencizer" id="toc-sat-and-the-spacy-sentencizer" class="nav-link" data-scroll-target="#sat-and-the-spacy-sentencizer">SaT and the spaCy sentencizer</a></li>
+  </ul></li>
+  <li><a href="#language" id="toc-language" class="nav-link" data-scroll-target="#language"><span class="header-section-number">2.4</span> Language</a>
+  <ul class="collapse">
+  <li><a href="#glotlid" id="toc-glotlid" class="nav-link" data-scroll-target="#glotlid">GlotLID</a></li>
+  <li><a href="#opus-mt" id="toc-opus-mt" class="nav-link" data-scroll-target="#opus-mt">OPUS-MT</a></li>
+  </ul></li>
+  <li><a href="#de-identification" id="toc-de-identification" class="nav-link" data-scroll-target="#de-identification"><span class="header-section-number">2.5</span> De-identification</a>
+  <ul class="collapse">
+  <li><a href="#presidio" id="toc-presidio" class="nav-link" data-scroll-target="#presidio">Presidio</a></li>
+  <li><a href="#gliner2-pii" id="toc-gliner2-pii" class="nav-link" data-scroll-target="#gliner2-pii">GLiNER2-PII</a></li>
+  </ul></li>
+  <li><a href="#detecting-actors-objects-and-events" id="toc-detecting-actors-objects-and-events" class="nav-link" data-scroll-target="#detecting-actors-objects-and-events"><span class="header-section-number">2.6</span> Detecting actors, objects and events</a>
+  <ul class="collapse">
+  <li><a href="#spacy-and-entityruler" id="toc-spacy-and-entityruler" class="nav-link" data-scroll-target="#spacy-and-entityruler">spaCy and EntityRuler</a></li>
+  <li><a href="#gliner" id="toc-gliner" class="nav-link" data-scroll-target="#gliner">GLiNER</a></li>
+  <li><a href="#maverick" id="toc-maverick" class="nav-link" data-scroll-target="#maverick">Maverick</a></li>
+  </ul></li>
+  <li><a href="#gender" id="toc-gender" class="nav-link" data-scroll-target="#gender"><span class="header-section-number">2.7</span> Gender</a>
+  <ul class="collapse">
+  <li><a href="#nomquamgender-and-gender_guesser" id="toc-nomquamgender-and-gender_guesser" class="nav-link" data-scroll-target="#nomquamgender-and-gender_guesser">nomquamgender and gender_guesser</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#sec-coding" id="toc-sec-coding" class="nav-link" data-scroll-target="#sec-coding"><span class="header-section-number">3</span> Coding rhetoric, functions and actions</a>
+  <ul class="collapse">
+  <li><a href="#rhetoric" id="toc-rhetoric" class="nav-link" data-scroll-target="#rhetoric"><span class="header-section-number">3.1</span> Rhetoric</a>
+  <ul class="collapse">
+  <li><a href="#mfte" id="toc-mfte" class="nav-link" data-scroll-target="#mfte">MFTE</a></li>
+  <li><a href="#convokit-politeness-strategies" id="toc-convokit-politeness-strategies" class="nav-link" data-scroll-target="#convokit-politeness-strategies">ConvoKit politeness strategies</a></li>
+  <li><a href="#pybiber-and-en_docusco_spacy" id="toc-pybiber-and-en_docusco_spacy" class="nav-link" data-scroll-target="#pybiber-and-en_docusco_spacy">pybiber and en_docusco_spacy</a></li>
+  <li><a href="#certainty-model" id="toc-certainty-model" class="nav-link" data-scroll-target="#certainty-model">Certainty model</a></li>
+  <li><a href="#formality-ranker" id="toc-formality-ranker" class="nav-link" data-scroll-target="#formality-ranker">Formality ranker</a></li>
+  <li><a href="#tydip" id="toc-tydip" class="nav-link" data-scroll-target="#tydip">TyDiP</a></li>
+  <li><a href="#power-typology" id="toc-power-typology" class="nav-link" data-scroll-target="#power-typology">Power typology</a></li>
+  </ul></li>
+  <li><a href="#functions" id="toc-functions" class="nav-link" data-scroll-target="#functions"><span class="header-section-number">3.2</span> Functions</a>
+  <ul class="collapse">
+  <li><a href="#nli-classifiers" id="toc-nli-classifiers" class="nav-link" data-scroll-target="#nli-classifiers">NLI classifiers</a></li>
+  <li><a href="#setfit-and-small-text" id="toc-setfit-and-small-text" class="nav-link" data-scroll-target="#setfit-and-small-text">SetFit and small-text</a></li>
+  </ul></li>
+  <li><a href="#actions" id="toc-actions" class="nav-link" data-scroll-target="#actions"><span class="header-section-number">3.3</span> Actions</a>
+  <ul class="collapse">
+  <li><a href="#iso-24617-2-taggers-and-mohiuddins-models" id="toc-iso-24617-2-taggers-and-mohiuddins-models" class="nav-link" data-scroll-target="#iso-24617-2-taggers-and-mohiuddins-models">ISO 24617-2 taggers and Mohiuddin’s models</a></li>
+  <li><a href="#leda" id="toc-leda" class="nav-link" data-scroll-target="#leda">LEDA</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#sec-relating" id="toc-sec-relating" class="nav-link" data-scroll-target="#sec-relating"><span class="header-section-number">4</span> Relating rhetoric, functions and actions</a>
+  <ul class="collapse">
+  <li><a href="#mixed-models" id="toc-mixed-models" class="nav-link" data-scroll-target="#mixed-models"><span class="header-section-number">4.1</span> Mixed models</a></li>
+  <li><a href="#relational-event-models" id="toc-relational-event-models" class="nav-link" data-scroll-target="#relational-event-models"><span class="header-section-number">4.2</span> Relational event models</a></li>
+  <li><a href="#survival-analysis" id="toc-survival-analysis" class="nav-link" data-scroll-target="#survival-analysis"><span class="header-section-number">4.3</span> Survival analysis</a></li>
+  <li><a href="#process-mining-and-sequence-analysis" id="toc-process-mining-and-sequence-analysis" class="nav-link" data-scroll-target="#process-mining-and-sequence-analysis"><span class="header-section-number">4.4</span> Process mining and sequence analysis</a></li>
+  </ul></li>
+  <li><a href="#sec-other" id="toc-sec-other" class="nav-link" data-scroll-target="#sec-other"><span class="header-section-number">5</span> Other models</a></li>
+  <li><a href="#links" id="toc-links" class="nav-link" data-scroll-target="#links">Links</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../../notes/models/index.html">Models for the CITF Emails</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Models for the CITF emails</h1>
+<p class="subtitle lead">Trained models and statistical models for preparing the corpus, coding rhetoric, functions and actions, and relating them</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Created</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 24, 2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Updated</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">November 24, 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
+<p>The study design treats each CITF project as a graph of its emails, people, focal objects and events, and codes the authored text for rhetoric, functions and actions. Each step in building that graph, from threading and zoning the emails to detecting mentions, coding sentences and relating the codes, rests on prior computational work. The tools reviewed here have released weights or documented rules and peer-reviewed evaluations, and all of them run on the lab’s servers.</p>
+<div id="fig-pipeline" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/pipeline.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Steps in preparing the corpus, coding rhetoric, functions and actions, and relating them, with the tools for each.
+</figcaption>
+</figure>
+</div>
+<p>The CITF emails are the administrative correspondence of a research consortium, written by people in many roles and institutions. The closest training data come from corporate email, mostly Enron, from technical and standards mailing lists, and from chat and spoken dialogue.</p>
+</section>
+<section id="sec-corpus" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Preparing the corpus</h1>
+<p>The corpus is the set of study emails from the message and recipient tables, with the graph of people, projects, focal objects and events around them. Each email belongs to a thread, and its body comprises an authored zone containing the text the sender wrote and separate zones containing signatures, banners, quoted text and other material. The sentences of the authored zone are the unit of every code. Coders and taggers read only de-identified text. The people, institutions, projects, focal objects and events in an email’s text are nodes in the graph. Each person node holds a gender, derived from stated pronouns or an estimate based on the name.</p>
+<section id="threading" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="threading"><span class="header-section-number">2.1</span> Threading</h2>
+<p>Threads give each email its place in a conversation, so “Yes, I can send it on Thursday” reads as an answer to the request before it, and reply times and follow-ups become measurable. Email threading links each email to its parent by the text the two share.</p>
+<p><span class="citation" data-cites="yeh2006">Yeh and Harnly (<a href="#ref-yeh2006" role="doc-biblioref">2006</a>)</span> matched each email’s quoted text against earlier emails. <span class="citation" data-cites="jamison2013">Jamison and Gurevych (<a href="#ref-jamison2013" role="doc-biblioref">2013</a>)</span> classified pairs of emails as belonging to the same thread or not, by the similarity of their non-quoted text, and released the Enron Threads Corpus of 70,178 threads. <span class="citation" data-cites="dehghani2013">Dehghani et al. (<a href="#ref-dehghani2013" role="doc-biblioref">2013</a>)</span> trained a model to reconstruct the reply structure of email threads. Jamison and Gurevych worked on emails stripped of both headers and quoted text. The CITF emails lack headers but keep their quoted text, so similarity of non-quoted text applies where a reply quotes nothing. The same matching extends to the CITF emails through sentence embeddings and through the pairwise reply models of conversation disentanglement in chat.</p>
+<p><strong>Task.</strong> A thread is a chain of emails joined by replies and forwards, in which each reply or forward links to the email it answers or passes on. The source data hold no reply, forward or message identifiers, so each link rests on the subject line, the quoted text and the timing.</p>
+<p><strong>Test.</strong> Each method’s links against a sample of replies linked by hand, in <code>corpus/tests/threading/</code>.</p>
+<section id="sentence-bert" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="sentence-bert">Sentence-BERT</h3>
+<p>Sentence-BERT <span class="citation" data-cites="reimers2019">(<a href="#ref-reimers2019" role="doc-biblioref">Reimers and Gurevych 2019</a>)</span> embeds passages as vectors. The cosine similarity between a reply’s quoted zone and a candidate parent’s authored zone stays high when a writer edits, truncates or reformats the quoted text.</p>
+<p>Sentence-BERT is a general model with no training on email. Its similarity score matches the confidence on each reply edge in the data model.</p>
+</section>
+<section id="conversation-disentanglement" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="conversation-disentanglement">Conversation disentanglement</h3>
+<p>In conversation disentanglement, the closest neighbouring task, each message has a link to the earlier message it replies to. <span class="citation" data-cites="kummerfeld2019">Kummerfeld et al. (<a href="#ref-kummerfeld2019" role="doc-biblioref">2019</a>)</span> annotated 77,563 chat messages with reply-structure graphs and trained a model to link each message to its parent. Kummerfeld and colleagues’ model is specific to chat, though a pairwise design suits email too.</p>
+</section>
+</section>
+<section id="zoning" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="zoning"><span class="header-section-number">2.2</span> Zoning</h2>
+<p>Zoning keeps signatures, disclaimers and quoted text out of the codes, so each code describes what the sender wrote in that email, and quoted text counts once, in the email that first held it. Email zoning divides each body into the text the sender wrote and the material around it. Chipmunk and Okapi share one set of segment classes from technical mailing lists, and Quagga comes from earlier work on Enron and Apache mailing lists. On CITF emails, the errors of Chipmunk and Okapi both fall on signatures classed as authored text.</p>
+<p><strong>Task.</strong> Each email body has an authored zone, holding the text the sender wrote, and signature, banner, quoted, other and markup zones. Coders and taggers read only the authored zone.</p>
+<p><strong>Test.</strong> Chipmunk against Okapi, and Chipmunk against a coder on held-out emails, in <code>corpus/tests/zoning/</code>.</p>
+<div id="fig-zoning" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-zoning-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/zoning.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-zoning-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: An invented email with its zones.
+</figcaption>
+</figure>
+</div>
+<section id="chipmunk" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="chipmunk">Chipmunk</h3>
+<p>Chipmunk <span class="citation" data-cites="bevendorff2020">(<a href="#ref-bevendorff2020" role="doc-biblioref">Bevendorff et al. 2020</a>)</span> is a neural email segmenter trained on technical mailing lists, with 15 segment classes. Chipmunk, with five correction rules and the regular expressions, has 98.7% precision and 97.1% recall for authored lines on 40 held-out CITF emails. Its remaining errors on CITF emails are mostly banners and disclaimers classed as authored text, and whole signatures classed as authored text when no closing precedes them.</p>
+</section>
+<section id="okapi" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="okapi">Okapi</h3>
+<p>Okapi <span class="citation" data-cites="jardim2021">(<a href="#ref-jardim2021" role="doc-biblioref">Jardim, Rei, and Almeida 2021</a>)</span> extends Chipmunk’s classes to several languages, and its authors released no trained model. On five CITF emails, Okapi misclassified whole signature blocks as authored text.</p>
+</section>
+<section id="quagga" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="quagga">Quagga</h3>
+<p>Quagga <span class="citation" data-cites="repke2018">(<a href="#ref-repke2018" role="doc-biblioref">Repke and Krestel 2018</a>)</span> is an earlier recurrent neural segmenter, trained on Enron emails and on emails from the mailing lists of the Apache Software Foundation. Its authors released the code with both sets of emails, annotated with two zones or with five. Quagga’s annotated emails are a second set of emails outside the CITF corpus, with zones marked by hand.</p>
+</section>
+</section>
+<section id="segmentation" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="segmentation"><span class="header-section-number">2.3</span> Segmentation</h2>
+<p>Sentences give every code a precise location, so one email can carry a request, a confirmation and a hedge, each on its own sentence, and each code traces back to its characters in the raw body. Sentence boundaries rest either on punctuation or on the words around them. Lists of variables, bulleted requests and sign-off names in the CITF emails often end without sentence punctuation.</p>
+<p><strong>Task.</strong> Sentences are the unit of coding. Each sentence of an authored zone has character offsets into the raw body, and every code belongs to a sentence.</p>
+<p><strong>Test.</strong> The split sentences against boundaries marked by hand in a sample of emails, in <code>corpus/tests/segmentation/</code>.</p>
+<div id="fig-segmentation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-segmentation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/segmentation.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-segmentation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: An invented authored zone with the sentence boundaries from splitting on punctuation and from an illustrative SaT split, and the resulting sentences with their character offsets.
+</figcaption>
+</figure>
+</div>
+<section id="sat-and-the-spacy-sentencizer" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="sat-and-the-spacy-sentencizer">SaT and the spaCy sentencizer</h3>
+<p>Segment any Text (SaT) <span class="citation" data-cites="frohmann2024">(<a href="#ref-frohmann2024" role="doc-biblioref">Frohmann et al. 2024</a>)</span> is a sentence segmenter that its authors pretrained on text with punctuation removed and noise added, so its boundaries depend on the words themselves. Across eight corpora, SaT had higher scores than every baseline, including strong LLMs, with the largest margin on poorly formatted text. It covers 85 languages and is on PyPI under the MIT licence. spaCy’s sentencizer splits on punctuation.</p>
+<p>With punctuation as the only boundary, these run together as one sentence. SaT’s training on text without punctuation matches that case, and its coverage includes French.</p>
+</section>
+</section>
+<section id="language" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="language"><span class="header-section-number">2.4</span> Language</h2>
+<p>A language label on each email keeps French text away from the English-only tools, and translation brings the French emails into the same codes as the English ones. Some CITF emails are in French, in a share not yet measured. Language identification labels each authored zone, and machine translation gives the English-only tools an English version of each French email.</p>
+<p><strong>Task.</strong> Each email’s authored zone gets a language label, since MFTE and the other English-only tools read only English text.</p>
+<p><strong>Test.</strong> GlotLID’s labels against a hand-checked sample of emails, with the share of French emails by project.</p>
+<section id="glotlid" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="glotlid">GlotLID</h3>
+<p>GlotLID <span class="citation" data-cites="kargaran2023">(<a href="#ref-kargaran2023" role="doc-biblioref">Kargaran et al. 2023</a>)</span> is a fastText language identifier. In its authors’ tests, balancing F1 against the false positive rate, its scores were higher than those of CLD3, fastText’s own identifier, OpenLID and NLLB’s identifier.</p>
+</section>
+<section id="opus-mt" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="opus-mt">OPUS-MT</h3>
+<p>Helsinki-NLP’s OPUS-MT French to English model translates on a local GPU. The English-only tools read the original English emails or translations of the French ones, and the provenance record of each code on a translation notes the translation.</p>
+</section>
+</section>
+<section id="de-identification" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="de-identification"><span class="header-section-number">2.5</span> De-identification</h2>
+<p>With de-identified text, coders and taggers work on the emails without seeing who wrote them, and one pseudonym for each person keeps that person’s emails linked across the corpus. Recognizers mark the names, email addresses and URLs that a pseudonym lookup table misses. Names in greetings and signatures, and names in French emails, are the hard cases on CITF emails.</p>
+<p><strong>Task.</strong> Coders and readers see text in which every personal name, email address and URL is a pseudonym or placeholder, with one pseudonym for each person across the corpus and an offset map back to the raw body. The pseudonym lookup table, built from email addresses and the names in the project information, covers people independently of any recognizer.</p>
+<p><strong>Test.</strong> The names that remain in a sample of emails, in <code>corpus/tests/de-identification/</code>.</p>
+<section id="presidio" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="presidio">Presidio</h3>
+<p>Presidio replaces names, email addresses and URLs, and it takes additional recognizers. Presidio’s recognizers are least reliable on these names.</p>
+</section>
+<section id="gliner2-pii" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gliner2-pii">GLiNER2-PII</h3>
+<p><span class="citation" data-cites="zaratiana2026">Zaratiana, Lewis, and Hurn-Maloney (<a href="#ref-zaratiana2026" role="doc-biblioref">2026</a>)</span> fine-tuned GLiNER2-PII on a multilingual corpus of 4,910 synthetic texts to mark 42 kinds of personal information at the level of characters. On their benchmark, its span-level F1 was the highest of five systems. GLiNER2-PII’s training texts are synthetic, so its performance on CITF greetings and signatures is unknown.</p>
+</section>
+</section>
+<section id="detecting-actors-objects-and-events" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="detecting-actors-objects-and-events"><span class="header-section-number">2.6</span> Detecting actors, objects and events</h2>
+<p>Mentions connect each sentence to the people, institutions, projects, focal objects and events it concerns, so codes can be compared by focal object and traced around an event. Named entity recognition marks spans of text with entity types, and coreference resolution groups the spans that refer to the same thing. People and institutions fit standard entity types. Projects, focal objects and events need patterns from the project information or labels written for them, and pronouns and short forms of focal objects need coreference.</p>
+<p><strong>Task.</strong> A mention edge runs from a sentence to each person, institution, project, focal object or event that appears in it.</p>
+<p><strong>Test.</strong> Precision and recall for each kind of actor, object and event against a coded sample, in <code>corpus/tests/detection/</code>.</p>
+<div id="fig-detection" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-detection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/detection.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-detection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: An invented passage, with each mention marked by its detector and labelled with its type, and Maverick’s link from a pronoun to its focal object.
+</figcaption>
+</figure>
+</div>
+<section id="spacy-and-entityruler" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="spacy-and-entityruler">spaCy and EntityRuler</h3>
+<p>spaCy’s general English models cover people, organizations, places and dates, and EntityRuler patterns from the project information add study IDs, acronyms, PI names, institutions and focal objects. Focal objects such as the data sharing agreement and core data elements are not standard entity types. spaCy’s models have no label for them, and the EntityRuler patterns match only their listed forms.</p>
+</section>
+<section id="gliner" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="gliner">GLiNER</h3>
+<p>GLiNER <span class="citation" data-cites="zaratiana2024">(<a href="#ref-zaratiana2024" role="doc-biblioref">Zaratiana et al. 2024</a>)</span> takes entity types as plain labels at prediction time, such as “data sharing agreement” or “contracts office”, with no training data. In its authors’ zero-shot evaluations, its scores on several NER benchmarks were higher than those of ChatGPT and of fine-tuned LLMs. It has an English version on DeBERTa-v3-large and a multilingual version on mDeBERTa-v3. Misspellings, paraphrases and French forms of focal objects fall outside the EntityRuler patterns, within the reach of GLiNER’s labels.</p>
+</section>
+<section id="maverick" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="maverick">Maverick</h3>
+<p>Coreference resolution groups the expressions in a text that refer to the same thing, such as “the DSA”, “the agreement” and “it”, into one cluster. Maverick <span class="citation" data-cites="martinelli2024">(<a href="#ref-martinelli2024" role="doc-biblioref">Martinelli, Barba, and Navigli 2024</a>)</span> resolves coreference in two passes over a text. The first pass finds the mentions, marking each word that starts one and then the word where it ends. The second pass scores each mention against every earlier mention as a possible antecedent, with a separate scorer for each kind of pair, such as two pronouns, a pronoun and a name, or two phrases with the same words. Each mention joins the cluster of its highest-scoring antecedent, and a mention with no likely antecedent starts a new cluster. Its authors reported the best published score on the CoNLL-2012 benchmark.</p>
+<p>Pronouns and short forms such as “the agreement” name no focal object. When “it” falls in the same cluster as “the DSA”, the mention edge from the sentence holding “it” points to the data sharing agreement. Maverick’s clusters stay within the text it receives, so a pronoun whose referent appears only in the parent email stays unresolved unless the input includes that email. None of Maverick’s training corpora is email.</p>
+</section>
+</section>
+<section id="gender" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="gender"><span class="header-section-number">2.7</span> Gender</h2>
+<p>With a gender on each person node, rhetoric, functions and actions can be compared across genders. Name-based estimates assign a gender from a first name, either from a dictionary or as a probability across many sources. For people without stated pronouns or a profile, the name is the only source.</p>
+<p><strong>Task.</strong> Each person node holds a gender, derived from stated pronouns or a profile where these exist and otherwise from an estimate based on the name, with the source of each value. Stated pronouns come from signatures, such as “(she/her)” or “Pronouns: they/them”.</p>
+<p><strong>Test.</strong> The estimates against stated pronouns or profiles, for the people who have both.</p>
+<section id="nomquamgender-and-gender_guesser" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="nomquamgender-and-gender_guesser">nomquamgender and gender_guesser</h3>
+<p>gender_guesser classifies first names from a fixed dictionary. nomquamgender <span class="citation" data-cites="vanbuskirk2023">(<a href="#ref-vanbuskirk2023" role="doc-biblioref">Van Buskirk, Clauset, and Larremore 2023</a>)</span> gives the probability that a name belongs to someone gendered female, from 36 public sources covering more than 150 countries, and its authors found it competitive with paid services. They frame the estimate as a reflection of how gender is likely to have structured a person’s life.</p>
+<p>People in the CITF corpus have names from many countries, and nomquamgender’s sources cover more of them than gender_guesser’s dictionary. Its probability matches the data model’s record of how much each gender breakdown rests on estimates.</p>
+</section>
+</section>
+</section>
+<section id="sec-coding" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Coding rhetoric, functions and actions</h1>
+<section id="rhetoric" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="rhetoric"><span class="header-section-number">3.1</span> Rhetoric</h2>
+<p>Rhetorical groups describe how each sentence is written, apart from what it concerns or what it does, so differences in style across roles, projects and stages become measurable. The rhetorical groups come from a factor analysis of MFTE features across the CITF emails, set out in the <a href="../../notes/rhetorical-groups/index.html">rhetorical groups note</a>. ConvoKit’s politeness strategies are a second set of codes. pybiber and en_docusco_spacy give established dimensions and categories for comparison, and the certainty model, the formality ranker, TyDiP and Prabhakaran’s typology concern constructs close to the rhetorical groups.</p>
+<p><strong>Task.</strong> Every authored sentence carries the score and presence of each rhetorical group, and the presence and count of each politeness strategy.</p>
+<p><strong>Test.</strong> The hand check of MFTE’s tags, the blind sorting check, the stability test across projects, and the comparisons with Biber’s 1988 dimensions and the DocuScope rhetorical groups, in <code>coding/rhetoric/tests/</code>. Correlations with the certainty and formality scores add a check on the names, since a group built on modals and hedges belongs with low certainty and a group built on contractions and personal pronouns with low formality.</p>
+<section id="mfte" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="mfte">MFTE</h3>
+<p>MFTE <span class="citation" data-cites="lefoll2025">(<a href="#ref-lefoll2025" role="doc-biblioref">Le Foll and Shakir 2025</a>)</span> tags more than 100 lexico-grammatical and semantic features in each authored sentence, by regular expressions on tokens and part-of-speech tags from Stanza, so every tag traces to a documented rule. A factor analysis of the presence of MFTE features across emails, with email length removed from each feature, gives the CITF dimensions, and each pole whose name passes the blind sorting check is a rhetorical group. The factor analysis is a statistical model of the CITF emails themselves and has no trained weights.</p>
+<p>MFTE’s evaluation covered published registers, not email, and CITF emails carry bulleted requests, lists of variables and text without sentence punctuation. MFTE reads English only.</p>
+</section>
+<section id="convokit-politeness-strategies" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="convokit-politeness-strategies">ConvoKit politeness strategies</h3>
+<p>ConvoKit’s politeness module <span class="citation" data-cites="danescu2013 chang2020">(<a href="#ref-danescu2013" role="doc-biblioref">Danescu-Niculescu-Mizil et al. 2013</a>; <a href="#ref-chang2020" role="doc-biblioref">Chang et al. 2020</a>)</span> marks 21 strategies from Brown and Levinson’s <span class="citation" data-cites="brownlevinson1987">(<a href="#ref-brownlevinson1987" role="doc-biblioref">1987</a>)</span> account of politeness from a spaCy dependency parse. ConvoKit’s strategies come from a corpus of requests, and much of the CITF correspondence consists of requests for data, documents and signatures. ConvoKit reads English only.</p>
+</section>
+<section id="pybiber-and-en_docusco_spacy" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="pybiber-and-en_docusco_spacy">pybiber and en_docusco_spacy</h3>
+<p>pybiber scores emails above 100 tokens on Biber’s 1988 dimensions <span class="citation" data-cites="biber1988">(<a href="#ref-biber1988" role="doc-biblioref">Biber 1988</a>)</span>, and en_docusco_spacy tags the DocuScope categories <span class="citation" data-cites="kaufer2004">(<a href="#ref-kaufer2004" role="doc-biblioref">Kaufer et al. 2004</a>)</span> behind the DocuScope rhetorical groups, after <span class="citation" data-cites="brown2022">D. W. Brown and Laudenbach (<a href="#ref-brown2022" role="doc-biblioref">2022</a>)</span>. Their scores are the comparison points for the CITF dimensions and the rhetorical groups in the test.</p>
+</section>
+<section id="certainty-model" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="certainty-model">Certainty model</h3>
+<p><span class="citation" data-cites="pei2021">Pei and Jurgens (<a href="#ref-pei2021" role="doc-biblioref">2021</a>)</span> annotated 2,167 scientific findings for certainty at the level of the sentence and of its aspects, found that the number of hedges explains certainty only in part, and released the model. The certainty model comes from scientific findings, close to the research setting of the CITF emails.</p>
+</section>
+<section id="formality-ranker" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="formality-ranker">Formality ranker</h3>
+<p><span class="citation" data-cites="dementieva2023">Dementieva, Babakov, and Panchenko (<a href="#ref-dementieva2023" role="doc-biblioref">2023</a>)</span> fine-tuned multilingual models on X-FORMAL, which covers English, French, Italian and Brazilian Portuguese, and released an mDeBERTa formality ranker. The formality ranker reads French as well as English.</p>
+</section>
+<section id="tydip" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="tydip">TyDiP</h3>
+<p>In TyDiP, <span class="citation" data-cites="srinivasan2022">Srinivasan and Choi (<a href="#ref-srinivasan2022" role="doc-biblioref">2022</a>)</span> annotated 500 sentences in each of nine languages, French among them, for three levels of politeness, and found the judgements of multilingual models across languages well below human accuracy. A model trained on TyDiP reads French as well as English.</p>
+</section>
+<section id="power-typology" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="power-typology">Power typology</h3>
+<p><span class="citation" data-cites="prabhakaran2012lrec">Prabhakaran et al. (<a href="#ref-prabhakaran2012lrec" role="doc-biblioref">2012</a>)</span> annotated 122 Enron threads for four kinds of power relation, namely hierarchical power, situational power, influence and control of communication, and their classifier of overt displays of power had an F-measure of 55.6 without gold dialogue acts <span class="citation" data-cites="prabhakaran2012naacl">(<a href="#ref-prabhakaran2012naacl" role="doc-biblioref">Prabhakaran, Rambow, and Diab 2012</a>)</span>. Prabhakaran’s typology bears on the sender’s role in each email and on escalation by the task force director.</p>
+</section>
+</section>
+<section id="functions" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="functions"><span class="header-section-number">3.2</span> Functions</h2>
+<p>Function codes tie each sentence to the task it concerns, so the emails about one task, such as obtaining ethics approval, can be followed through a project and compared across projects. Prior work on tasks in email offers no labels for data sharing tasks.</p>
+<p><span class="citation" data-cites="sappelli2016">Sappelli et al. (<a href="#ref-sappelli2016" role="doc-biblioref">2016</a>)</span> built classifiers for tasks in email with a coarse taxonomy of their own, and <span class="citation" data-cites="wang2019">Wang et al. (<a href="#ref-wang2019" role="doc-biblioref">2019</a>)</span> built sentence-level intent models, neither with released weights. <span class="citation" data-cites="ailon2013">Ailon et al. (<a href="#ref-ailon2013" role="doc-biblioref">2013</a>)</span> linked machine-generated emails beyond their threads by the user action behind them. Every function code therefore rests on coded CITF sentences, and NLI classifiers and SetFit need few of them. Linking text to its task of concern rests on sentence embeddings and on the mentions of study IDs, focal objects, attachments and events.</p>
+<p><strong>Task.</strong> A function code is the kind of task that a sentence concerns, such as obtaining ethics approval, and each instance of a task in one project is a task of concern.</p>
+<p><strong>Test.</strong> Each model’s labels against held-out CITF sentences coded by hand, with precision and recall for each function code, in <code>coding/functions/tests/</code>.</p>
+<section id="nli-classifiers" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="nli-classifiers">NLI classifiers</h3>
+<p>A zero-shot classifier built on natural language inference (NLI) takes each function code as a hypothesis, such as “This sentence is about obtaining ethics approval”, and scores whether each sentence entails it. <span class="citation" data-cites="laurer2024">Laurer et al. (<a href="#ref-laurer2024" role="doc-biblioref">2024</a>)</span> showed that NLI models need far fewer coded examples than standard classifiers for the same performance, and their universal classifier, trained on 33 datasets with 389 classes, had zero-shot scores 9.4% higher than NLI-only models <span class="citation" data-cites="laurer2023">(<a href="#ref-laurer2023" role="doc-biblioref">Laurer et al. 2023</a>)</span>. The NLI classifiers’ training data hold general topics and stances, and hypotheses for CITF tasks are new to them.</p>
+</section>
+<section id="setfit-and-small-text" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="setfit-and-small-text">SetFit and small-text</h3>
+<p>SetFit <span class="citation" data-cites="tunstall2022">(<a href="#ref-tunstall2022" role="doc-biblioref">Tunstall et al. 2022</a>)</span> fine-tunes a Sentence-BERT model on pairs of coded sentences and then fits a classification head. Its authors report that with eight labelled examples per class on a sentiment dataset of customer reviews, SetFit was competitive with RoBERTa-Large fine-tuned on the full training set of 3,000 examples. The small-text library picks the sentences to code next by active learning. SetFit learns from the CITF sentences alone.</p>
+</section>
+</section>
+<section id="actions" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="actions"><span class="header-section-number">3.3</span> Actions</h2>
+<p>Action codes record what each sentence does, so requests can be matched to their confirmations and deliveries, and delays and follow-ups counted. Work on acts in email codes sentences or emails for requests, proposals, deliveries, commitments and similar acts.</p>
+<p><span class="citation" data-cites="cohen2004">Cohen, Carvalho, and Mitchell (<a href="#ref-cohen2004" role="doc-biblioref">2004</a>)</span> trained classifiers for email speech acts such as requests, proposals, deliveries and commitments. <span class="citation" data-cites="lampert2010">Lampert, Dale, and Paris (<a href="#ref-lampert2010" role="doc-biblioref">2010</a>)</span> detected requests more accurately once they divided each email into zones. <span class="citation" data-cites="azarbonyad2019">Azarbonyad, Sim, and White (<a href="#ref-azarbonyad2019" role="doc-biblioref">2019</a>)</span> showed that commitment models trained on one email corpus lose much of their accuracy on another. <span class="citation" data-cites="lin2018">Lin et al. (<a href="#ref-lin2018" role="doc-biblioref">2018</a>)</span> annotated emails for the action a recipient will take. In MailEx, <span class="citation" data-cites="srivastava2023">Srivastava et al. (<a href="#ref-srivastava2023" role="doc-biblioref">2023</a>)</span> annotated 1,500 threads for ten event types, among them forms of requesting, delivering and amending, and found email event extraction far from solved. Azarbonyad and colleagues’ loss of accuracy between email corpora applies to any model trained on Enron or the IETF and used on CITF emails, and none of these studies released a model ready to apply. The authored zone of each CITF email is already apart from its other zones, as in Lampert and colleagues’ work. The ISO 24617-2 taggers and LEDA come from dialogue act annotation of Enron and of IETF mailing lists.</p>
+<p><strong>Task.</strong> An action code is the act a writer performs in a sentence, such as a request or a confirmation.</p>
+<p><strong>Test.</strong> Each model’s labels against held-out CITF sentences coded by hand, with precision and recall for each action code and MailEx’s request, deliver and amend types as a comparison, in <code>coding/actions/tests/</code>.</p>
+<div id="fig-actions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-actions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/actions.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-actions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: An invented thread, with an ISO 24617-2 communicative function on each authored sentence and the reply links between emails. “Yes, I can send it on Thursday.” accepts a request only as a reply to the first email.
+</figcaption>
+</figure>
+</div>
+<section id="iso-24617-2-taggers-and-mohiuddins-models" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="iso-24617-2-taggers-and-mohiuddins-models">ISO 24617-2 taggers and Mohiuddin’s models</h3>
+<p><span class="citation" data-cites="mezza2018">Mezza et al. (<a href="#ref-mezza2018" role="doc-biblioref">2018</a>)</span> trained dialogue act taggers on ISO 24617-2 <span class="citation" data-cites="iso24617-2">(<a href="#ref-iso24617-2" role="doc-biblioref">International Organization for Standardization 2020</a>)</span>. <span class="citation" data-cites="taniguchi2020">Taniguchi et al. (<a href="#ref-taniguchi2020" role="doc-biblioref">2020</a>)</span> annotated more than 6,000 messages and 35,000 sentences from more than 2,000 Enron threads with ISO 24617-2. Among their baselines, BERT scored highest but below human agreement, and a model trained on the corpus kept its accuracy in other asynchronous domains. <span class="citation" data-cites="mohiuddin2019">Mohiuddin, Nguyen, and Joty (<a href="#ref-mohiuddin2019" role="doc-biblioref">2019</a>)</span> combined a hierarchical LSTM with a conditional random field, so the act of each sentence depends on the acts around it, and adapted their models from labelled spoken dialogue to forums and email.</p>
+<p>Enron is one company. Taniguchi’s corpus has no public download.</p>
+</section>
+<section id="leda" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="leda">LEDA</h3>
+<p>In LEDA, <span class="citation" data-cites="karan2023">Karan et al. (<a href="#ref-karan2023" role="doc-biblioref">2023</a>)</span> labelled emails from the public mailing lists of the Internet Engineering Task Force with decision-oriented dialogue acts. The IETF is a standards body that coordinates through mailing lists, closer in kind to a research consortium than Enron. Karan and colleagues argue that the in-house emails of one closed company do not represent large distributed groups.</p>
+</section>
+</section>
+</section>
+<section id="sec-relating" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Relating rhetoric, functions and actions</h1>
+<section id="mixed-models" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="mixed-models"><span class="header-section-number">4.1</span> Mixed models</h2>
+<p><strong>Prior work.</strong> In mixed models of the codes against context, sender and project enter as random effects, which holds personal style and project circumstances apart from the codes. Bambi <span class="citation" data-cites="capretto2022">(<a href="#ref-capretto2022" role="doc-biblioref">Capretto et al. 2022</a>)</span>, built on PyMC, fits generalized linear mixed models with crossed random effects in a formula syntax close to R’s, in Python.</p>
+<p><strong>Fit to the CITF emails.</strong> The presence of a rhetorical group, politeness strategy or action code in a sentence is binary, which calls for a logistic mixed model with crossed random effects for sender and project.</p>
+</section>
+<section id="relational-event-models" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="relational-event-models"><span class="header-section-number">4.2</span> Relational event models</h2>
+<p><strong>Prior work.</strong> In a relational event model <span class="citation" data-cites="butts2008">(<a href="#ref-butts2008" role="doc-biblioref">Butts 2008</a>)</span>, each email is an event from a sender to recipients at a time, and the rate of the next event depends on earlier events and on covariates. Butts’s relevent package is in R and eventnet is in Java.</p>
+<p><strong>Fit to the CITF emails.</strong> The integration questions about webinars, escalation and follow-ups concern timing. A webinar, a message from the task force director or a run of follow-ups enters a relational event model as a covariate on the rate at which a project’s people write and reply, with no fixed windows before and after the event.</p>
+<div id="fig-rem" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rem-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/rem.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rem-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: An invented project’s emails by role over time, with a webinar and a message from the task force director as covariates on the rate of emails.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="survival-analysis" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="survival-analysis"><span class="header-section-number">4.3</span> Survival analysis</h2>
+<p><strong>Prior work.</strong> lifelines <span class="citation" data-cites="davidsonpilon2019">(<a href="#ref-davidsonpilon2019" role="doc-biblioref">Davidson-Pilon 2019</a>)</span> fits Kaplan-Meier curves and Cox models in Python, with errors clustered by group.</p>
+<p><strong>Fit to the CITF emails.</strong> The time from the first data request to the DSA signing, and from one milestone to the next, suits survival analysis, with projects that never reach a milestone as censored cases and errors clustered by institution or contracts officer.</p>
+</section>
+<section id="process-mining-and-sequence-analysis" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="process-mining-and-sequence-analysis"><span class="header-section-number">4.4</span> Process mining and sequence analysis</h2>
+<p><strong>Prior work.</strong> pm4py builds process maps from an event table in Python. TraMineR <span class="citation" data-cites="gabadinho2011">(<a href="#ref-gabadinho2011" role="doc-biblioref">Gabadinho et al. 2011</a>)</span> has the fullest set of sequence dissimilarities and plots, and it is in R.</p>
+<p><strong>Fit to the CITF emails.</strong> The process map shows the paths from one action to the next within each project, and sequence analysis compares those paths across projects.</p>
+</section>
+</section>
+<section id="sec-other" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Other models</h1>
+<p><strong>Generative LLMs as coders.</strong> Generative LLMs change between versions, and most have no peer-reviewed evaluation on coding email.</p>
+<p><strong>Neurobiber, MAT, LIWC, pseudobibeR and Mantash and Evert’s model.</strong> Neurobiber’s <span class="citation" data-cites="alkiek2025">(<a href="#ref-alkiek2025" role="doc-biblioref">Alkiek et al. 2025</a>)</span> predictions point to no words in the text. MAT <span class="citation" data-cites="nini2017">(<a href="#ref-nini2017" role="doc-biblioref">Nini 2017</a>)</span> is a Windows program outside Python that covers only the first 400 tokens of each text by default. LIWC is proprietary and has no grammatical features <span class="citation" data-cites="buljan2020">(<a href="#ref-buljan2020" role="doc-biblioref">Buljan et al. 2020</a>)</span>. pseudobibeR and geometric multivariate analysis <span class="citation" data-cites="evert2023">(<a href="#ref-evert2023" role="doc-biblioref">Evert 2023</a>)</span> are in R, and <span class="citation" data-cites="mantash2026">Mantash and Evert (<a href="#ref-mantash2026" role="doc-biblioref">2026</a>)</span> released no code.</p>
+<p><strong>Dialogue act taggers trained on spoken dialogue.</strong> The SILICONE benchmark <span class="citation" data-cites="chapuis2020">(<a href="#ref-chapuis2020" role="doc-biblioref">Chapuis et al. 2020</a>)</span> gathers spoken dialogue corpora such as Switchboard, and email corpora annotated with dialogue acts exist.</p>
+<p><strong>Emotion and sentiment models.</strong> Their training data are reviews and social media posts, and the CITF emails hold little emotion or sentiment of the kind those models measure.</p>
+</section>
+<section id="links" class="level1 unnumbered">
+<h1 class="unnumbered">Links</h1>
+<p><strong>Threading.</strong></p>
+<ul>
+<li>IRC disentanglement corpus and model: <a href="https://github.com/jkkummerfeld/irc-disentanglement">irc-disentanglement</a></li>
+<li>Sentence-BERT: <a href="https://github.com/UKPLab/sentence-transformers">sentence-transformers</a></li>
+</ul>
+<p><strong>Zoning.</strong></p>
+<ul>
+<li>Chipmunk: <a href="https://github.com/webis-de/acl20-crawling-mailing-lists">Chipmunk code</a></li>
+<li><a href="https://github.com/TimRepke/Quagga">Quagga</a></li>
+</ul>
+<p><strong>Segmentation.</strong></p>
+<ul>
+<li>SaT: <a href="https://github.com/segment-any-text/wtpsplit">wtpsplit</a></li>
+<li>spaCy sentencizer: <a href="https://spacy.io/api/sentencizer">Sentencizer</a></li>
+</ul>
+<p><strong>Language.</strong></p>
+<ul>
+<li><a href="https://github.com/cisnlp/GlotLID">GlotLID</a></li>
+<li>OPUS-MT French to English: <a href="https://huggingface.co/Helsinki-NLP/opus-mt-fr-en">opus-mt-fr-en</a></li>
+</ul>
+<p><strong>De-identification.</strong></p>
+<ul>
+<li><a href="https://github.com/data-privacy-stack/presidio">Presidio</a></li>
+<li>GLiNER2-PII: <a href="https://github.com/fastino-ai/GLiNER2">GLiNER2</a></li>
+</ul>
+<p><strong>Detecting actors, objects and events.</strong></p>
+<ul>
+<li>spaCy EntityRuler: <a href="https://spacy.io/api/entityruler">EntityRuler</a></li>
+<li><a href="https://github.com/urchade/GLiNER">GLiNER</a></li>
+<li>Maverick: <a href="https://github.com/SapienzaNLP/maverick-coref">maverick-coref</a></li>
+</ul>
+<p><strong>Gender.</strong></p>
+<ul>
+<li><a href="https://github.com/ianvanbuskirk/nomquamgender">nomquamgender</a></li>
+<li>gender_guesser: <a href="https://pypi.org/project/gender-guesser/">gender-guesser</a></li>
+</ul>
+<p><strong>Rhetoric.</strong></p>
+<ul>
+<li>Rhetoric workflow: <a href="https://zackbatist.info/CITF-emails/notes/rhetorical-groups/">rhetorical groups note</a></li>
+<li>DocuScope assessment: <a href="https://zackbatist.info/CITF-emails/coding/rhetoric/tests/docuscope/">DocuScope assessment page</a></li>
+<li><a href="https://github.com/mshakirDr/MFTE">MFTE</a></li>
+<li>Politeness strategies: <a href="https://convokit.cornell.edu/documentation/politenessStrategies.html">ConvoKit</a></li>
+<li>Biber’s 1988 dimensions: <a href="https://browndw.github.io/pybiber">pybiber</a></li>
+<li>DocuScope: <a href="https://huggingface.co/browndw/en_docusco_spacy">en_docusco_spacy</a></li>
+<li>Certainty model: <a href="https://blablablab.si.umich.edu/projects/certainty/">Certainty project</a></li>
+<li>Formality ranker: <a href="https://huggingface.co/s-nlp/mdeberta-base-formality-ranker">formality-ranker</a></li>
+<li>TyDiP: <a href="https://github.com/genius1237/tydip">tydip</a></li>
+</ul>
+<p><strong>Functions.</strong></p>
+<ul>
+<li>NLI classifiers: <a href="https://github.com/MoritzLaurer/zeroshot-classifier">zeroshot-classifier</a></li>
+<li>SetFit: <a href="https://github.com/huggingface/setfit">setfit</a></li>
+<li><a href="https://github.com/webis-de/small-text">small-text</a></li>
+</ul>
+<p><strong>Actions.</strong></p>
+<ul>
+<li>ISO 24617-2: <a href="https://www.iso.org/standard/76443.html">ISO 24617-2:2020</a></li>
+<li>ISO dialogue act tagger: <a href="https://github.com/ColingPaper2018/DialogueAct-Tagger">DialogueAct-Tagger</a></li>
+<li><a href="https://ntunlpsg.github.io/project/speech-act/">Speech act project</a></li>
+<li>MailEx: <a href="https://github.com/salokr/Email-Event-Extraction">MailEx code</a></li>
+</ul>
+<p><strong>Mixed models.</strong></p>
+<ul>
+<li>Bambi: <a href="https://github.com/bambinos/bambi">bambi</a></li>
+</ul>
+<p><strong>Relational event models.</strong></p>
+<ul>
+<li>Relational event models: <a href="https://CRAN.R-project.org/package=relevent">relevent</a></li>
+<li><a href="https://github.com/juergenlerner/eventnet">eventnet</a></li>
+</ul>
+<p><strong>Survival analysis.</strong></p>
+<ul>
+<li><a href="https://github.com/CamDavidsonPilon/lifelines">lifelines</a></li>
+</ul>
+<p><strong>Process mining and sequence analysis.</strong></p>
+<ul>
+<li><a href="https://pypi.org/project/pm4py/">pm4py</a></li>
+<li><a href="https://CRAN.R-project.org/package=TraMineR">TraMineR</a></li>
+</ul>
+<p><strong>Other models.</strong></p>
+<ul>
+<li>Neurobiber: <a href="https://huggingface.co/Blablablab/neurobiber">neurobiber</a></li>
+<li><a href="https://sites.google.com/site/multidimensionaltagger/">MAT</a></li>
+<li><a href="https://github.com/browndw/pseudobibeR">pseudobibeR</a></li>
+</ul>
+</section>
+<section id="references" class="level1 unnumbered">
+<h1 class="unnumbered">References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-ailon2013" class="csl-entry" role="listitem">
+Ailon, Nir, Zohar S. Karnin, Edo Liberty, and Yoelle Maarek. 2013. <span>“Threading Machine Generated Email.”</span> In <em>Proceedings of the Sixth ACM International Conference on Web Search and Data Mining</em>, 405–14. <a href="https://doi.org/10.1145/2433396.2433447">https://doi.org/10.1145/2433396.2433447</a>.
+</div>
+<div id="ref-alkiek2025" class="csl-entry" role="listitem">
+Alkiek, Kenan, Anna Wegmann, Jian Zhu, and David Jurgens. 2025. <span>“Neurobiber: <span>Fast</span> and Interpretable Stylistic Feature Extraction.”</span> arXiv:2502.18590. <a href="https://doi.org/10.48550/arXiv.2502.18590">https://doi.org/10.48550/arXiv.2502.18590</a>.
+</div>
+<div id="ref-azarbonyad2019" class="csl-entry" role="listitem">
+Azarbonyad, Hosein, Robert Sim, and Ryen W. White. 2019. <span>“Domain Adaptation for Commitment Detection in Email.”</span> In <em>Proceedings of the Twelfth ACM International Conference on Web Search and Data Mining</em>, 672–80. Melbourne: ACM. <a href="https://doi.org/10.1145/3289600.3290984">https://doi.org/10.1145/3289600.3290984</a>.
+</div>
+<div id="ref-bevendorff2020" class="csl-entry" role="listitem">
+Bevendorff, Janek, Khalid Al Khatib, Martin Potthast, and Benno Stein. 2020. <span>“Crawling and Preprocessing Mailing Lists at Scale for Dialog Analysis.”</span> In <em>Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics</em>, 1151–58. Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2020.acl-main.108">https://doi.org/10.18653/v1/2020.acl-main.108</a>.
+</div>
+<div id="ref-biber1988" class="csl-entry" role="listitem">
+Biber, Douglas. 1988. <em>Variation Across Speech and Writing</em>. Cambridge: Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511621024">https://doi.org/10.1017/CBO9780511621024</a>.
+</div>
+<div id="ref-brown2022" class="csl-entry" role="listitem">
+Brown, David West, and Michael Laudenbach. 2022. <span>“Stylistic Variation in Email.”</span> <em>Register Studies</em> 4 (1): 1–29. <a href="https://doi.org/10.1075/rs.20023.bro">https://doi.org/10.1075/rs.20023.bro</a>.
+</div>
+<div id="ref-brownlevinson1987" class="csl-entry" role="listitem">
+Brown, Penelope, and Stephen C. Levinson. 1987. <em>Politeness: <span>Some</span> Universals in Language Usage</em>. Cambridge: Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511813085">https://doi.org/10.1017/CBO9780511813085</a>.
+</div>
+<div id="ref-buljan2020" class="csl-entry" role="listitem">
+Buljan, Ivan, Daniel Garcia-Costa, Francisco Grimaldo, Flaminio Squazzoni, and Ana Marušić. 2020. <span>“Large-Scale Language Analysis of Peer Review Reports.”</span> <em>eLife</em> 9: e53249. <a href="https://doi.org/10.7554/eLife.53249">https://doi.org/10.7554/eLife.53249</a>.
+</div>
+<div id="ref-butts2008" class="csl-entry" role="listitem">
+Butts, Carter T. 2008. <span>“A Relational Event Framework for Social Action.”</span> <em>Sociological Methodology</em> 38 (1): 155–200. <a href="https://doi.org/10.1111/j.1467-9531.2008.00203.x">https://doi.org/10.1111/j.1467-9531.2008.00203.x</a>.
+</div>
+<div id="ref-capretto2022" class="csl-entry" role="listitem">
+Capretto, Tomás, Camen Piho, Ravin Kumar, Jacob Westfall, Tal Yarkoni, and Osvaldo A. Martin. 2022. <span>“Bambi: <span>A</span> Simple Interface for Fitting <span>Bayesian</span> Linear Models in <span>Python</span>.”</span> <em>Journal of Statistical Software</em> 103 (15). <a href="https://doi.org/10.18637/jss.v103.i15">https://doi.org/10.18637/jss.v103.i15</a>.
+</div>
+<div id="ref-chang2020" class="csl-entry" role="listitem">
+Chang, Jonathan P., Caleb Chiam, Liye Fu, Andrew Wang, Justine Zhang, and Cristian Danescu-Niculescu-Mizil. 2020. <span>“<span>ConvoKit</span>: <span>A</span> Toolkit for the Analysis of Conversations.”</span> In <em>Proceedings of the 21st Annual Meeting of the Special Interest Group on Discourse and Dialogue</em>, 57–60. Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2020.sigdial-1.8">https://doi.org/10.18653/v1/2020.sigdial-1.8</a>.
+</div>
+<div id="ref-chapuis2020" class="csl-entry" role="listitem">
+Chapuis, Emile, Pierre Colombo, Matteo Manica, Matthieu Labeau, and Chloé Clavel. 2020. <span>“Hierarchical Pre-Training for Sequence Labelling in Spoken Dialog.”</span> In <em>Findings of the Association for Computational Linguistics: EMNLP 2020</em>, 2636–48. Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2020.findings-emnlp.239">https://doi.org/10.18653/v1/2020.findings-emnlp.239</a>.
+</div>
+<div id="ref-cohen2004" class="csl-entry" role="listitem">
+Cohen, William W., Vitor R. Carvalho, and Tom M. Mitchell. 2004. <span>“Learning to Classify Email into <span>‘Speech Acts’</span>.”</span> In <em>Proceedings of the 2004 Conference on Empirical Methods in Natural Language Processing</em>, 309–16. Barcelona: Association for Computational Linguistics. <a href="https://aclanthology.org/W04-3240/">https://aclanthology.org/W04-3240/</a>.
+</div>
+<div id="ref-danescu2013" class="csl-entry" role="listitem">
+Danescu-Niculescu-Mizil, Cristian, Moritz Sudhof, Dan Jurafsky, Jure Leskovec, and Christopher Potts. 2013. <span>“A Computational Approach to Politeness with Application to Social Factors.”</span> In <em>Proceedings of the 51st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</em>, 250–59. Sofia: Association for Computational Linguistics. <a href="https://aclanthology.org/P13-1025/">https://aclanthology.org/P13-1025/</a>.
+</div>
+<div id="ref-davidsonpilon2019" class="csl-entry" role="listitem">
+Davidson-Pilon, Cameron. 2019. <span>“Lifelines: <span>Survival</span> Analysis in <span>Python</span>.”</span> <em>Journal of Open Source Software</em> 4 (40): 1317. <a href="https://doi.org/10.21105/joss.01317">https://doi.org/10.21105/joss.01317</a>.
+</div>
+<div id="ref-dehghani2013" class="csl-entry" role="listitem">
+Dehghani, Mostafa, Azadeh Shakery, Masoud Asadpour, and Arash Koushkestani. 2013. <span>“A Learning Approach for Email Conversation Thread Reconstruction.”</span> <em>Journal of Information Science</em> 39 (6): 846–63. <a href="https://doi.org/10.1177/0165551513494638">https://doi.org/10.1177/0165551513494638</a>.
+</div>
+<div id="ref-dementieva2023" class="csl-entry" role="listitem">
+Dementieva, Daryna, Nikolay Babakov, and Alexander Panchenko. 2023. <span>“Detecting Text Formality: <span>A</span> Study of Text Classification Approaches.”</span> In <em>Proceedings of the 14th International Conference on Recent Advances in Natural Language Processing</em>, 274–84. Varna: INCOMA Ltd. <a href="https://doi.org/10.26615/978-954-452-092-2_031">https://doi.org/10.26615/978-954-452-092-2_031</a>.
+</div>
+<div id="ref-evert2023" class="csl-entry" role="listitem">
+Evert, Stephanie. 2023. <span>“<span>SIGIL</span> Unit 07: <span>Geometric</span> Multivariate Analysis.”</span> <a href="https://sigil.r-forge.r-project.org/materials/07_GMA.pdf">https://sigil.r-forge.r-project.org/materials/07_GMA.pdf</a>.
+</div>
+<div id="ref-frohmann2024" class="csl-entry" role="listitem">
+Frohmann, Markus, Igor Sterner, Ivan Vulić, Benjamin Minixhofer, and Markus Schedl. 2024. <span>“Segment Any Text: <span>A</span> Universal Approach for Robust, Efficient and Adaptable Sentence Segmentation.”</span> In <em>Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing</em>, 11908–41. Miami, Florida: Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2024.emnlp-main.665">https://doi.org/10.18653/v1/2024.emnlp-main.665</a>.
+</div>
+<div id="ref-gabadinho2011" class="csl-entry" role="listitem">
+Gabadinho, Alexis, Gilbert Ritschard, Nicolas S. Müller, and Matthias Studer. 2011. <span>“Analyzing and Visualizing State Sequences in <span>R</span> with <span>TraMineR</span>.”</span> <em>Journal of Statistical Software</em> 40 (4): 1–37. <a href="https://doi.org/10.18637/jss.v040.i04">https://doi.org/10.18637/jss.v040.i04</a>.
+</div>
+<div id="ref-iso24617-2" class="csl-entry" role="listitem">
+International Organization for Standardization. 2020. <em>Language Resource Management: Semantic Annotation Framework (<span>SemAF</span>), Part 2: Dialogue Acts</em>. 2nd ed. Geneva: ISO. <a href="https://www.iso.org/standard/76443.html">https://www.iso.org/standard/76443.html</a>.
+</div>
+<div id="ref-jamison2013" class="csl-entry" role="listitem">
+Jamison, Emily, and Iryna Gurevych. 2013. <span>“Headerless, Quoteless, but Not Hopeless? Using Pairwise Email Classification to Disentangle Email Threads.”</span> In <em>Proceedings of the International Conference Recent Advances in Natural Language Processing RANLP 2013</em>, 327–35. Hissar, Bulgaria: INCOMA Ltd. <a href="https://aclanthology.org/R13-1042/">https://aclanthology.org/R13-1042/</a>.
+</div>
+<div id="ref-jardim2021" class="csl-entry" role="listitem">
+Jardim, Bruno, Ricardo Rei, and Mariana S. C. Almeida. 2021. <span>“Multilingual Email Zoning.”</span> In <em>Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: Student Research Workshop</em>, 88–95. Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2021.eacl-srw.13">https://doi.org/10.18653/v1/2021.eacl-srw.13</a>.
+</div>
+<div id="ref-karan2023" class="csl-entry" role="listitem">
+Karan, Vanja Mladen, Prashant Khare, Ravi Shekhar, Stephen McQuistin, Ignacio Castro, Gareth Tyson, Colin Perkins, Patrick Healey, and Matthew Purver. 2023. <span>“<span>LEDA</span>: <span>A</span> Large-Organization Email-Based Decision-Dialogue-Act Analysis Dataset.”</span> In <em>Findings of the Association for Computational Linguistics: ACL 2023</em>, 6080–89. Toronto: Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2023.findings-acl.378">https://doi.org/10.18653/v1/2023.findings-acl.378</a>.
+</div>
+<div id="ref-kargaran2023" class="csl-entry" role="listitem">
+Kargaran, Amir Hossein, Ayyoob Imani, François Yvon, and Hinrich Schuetze. 2023. <span>“<span>GlotLID</span>: <span>Language</span> Identification for Low-Resource Languages.”</span> In <em>Findings of the Association for Computational Linguistics: EMNLP 2023</em>, 6155–6218. Singapore: Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2023.findings-emnlp.410">https://doi.org/10.18653/v1/2023.findings-emnlp.410</a>.
+</div>
+<div id="ref-kaufer2004" class="csl-entry" role="listitem">
+Kaufer, David S., Suguru Ishizaki, Brian S. Butler, and Jeff Collins. 2004. <em>The Power of Words: <span>Unveiling</span> the Speaker and Writer’s Hidden Craft</em>. Mahwah, NJ: Lawrence Erlbaum. <a href="https://doi.org/10.4324/9781410609748">https://doi.org/10.4324/9781410609748</a>.
+</div>
+<div id="ref-kummerfeld2019" class="csl-entry" role="listitem">
+Kummerfeld, Jonathan K., Sai R. Gouravajhala, Joseph J. Peper, Vignesh Athreya, Chulaka Gunasekara, Jatin Ganhotra, Siva Sankalp Patel, Lazaros C. Polymenakos, and Walter Lasecki. 2019. <span>“A Large-Scale Corpus for Conversation Disentanglement.”</span> In <em>Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics</em>, 3846–56. Florence: Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/P19-1374">https://doi.org/10.18653/v1/P19-1374</a>.
+</div>
+<div id="ref-lampert2010" class="csl-entry" role="listitem">
+Lampert, Andrew, Robert Dale, and Cecile Paris. 2010. <span>“Detecting Emails Containing Requests for Action.”</span> In <em>Human Language Technologies: The 2010 Annual Conference of the North American Chapter of the Association for Computational Linguistics</em>, 984–92. Los Angeles, California: Association for Computational Linguistics. <a href="https://aclanthology.org/N10-1142/">https://aclanthology.org/N10-1142/</a>.
+</div>
+<div id="ref-laurer2023" class="csl-entry" role="listitem">
+Laurer, Moritz, Wouter van Atteveldt, Andreu Casas, and Kasper Welbers. 2023. <span>“Building Efficient Universal Classifiers with Natural Language Inference.”</span> arXiv:2312.17543. <a href="https://doi.org/10.48550/arXiv.2312.17543">https://doi.org/10.48550/arXiv.2312.17543</a>.
+</div>
+<div id="ref-laurer2024" class="csl-entry" role="listitem">
+———. 2024. <span>“Less Annotating, More Classifying: <span>Addressing</span> the Data Scarcity Issue of Supervised Machine Learning with Deep Transfer Learning and <span>BERT-NLI</span>.”</span> <em>Political Analysis</em> 32 (1): 84–100. <a href="https://doi.org/10.1017/pan.2023.20">https://doi.org/10.1017/pan.2023.20</a>.
+</div>
+<div id="ref-lefoll2025" class="csl-entry" role="listitem">
+Le Foll, Elen, and Muhammad Shakir. 2025. <span>“The <span class="nocase">Multi-Feature Tagger of English</span> (<span>MFTE</span>): <span>Rationale</span>, Description and Evaluation.”</span> <em>Research in Corpus Linguistics</em> 13 (2): 63–93. <a href="https://doi.org/10.32714/ricl.13.02.03">https://doi.org/10.32714/ricl.13.02.03</a>.
+</div>
+<div id="ref-lin2018" class="csl-entry" role="listitem">
+Lin, Chu-Cheng, Dongyeop Kang, Michael Gamon, and Patrick Pantel. 2018. <span>“Actionable Email Intent Modeling with Reparametrized <span>RNNs</span>.”</span> In <em>Proceedings of the Thirty-Second AAAI Conference on Artificial Intelligence</em>, 4856–64. New Orleans: AAAI Press. <a href="https://doi.org/10.1609/aaai.v32i1.11931">https://doi.org/10.1609/aaai.v32i1.11931</a>.
+</div>
+<div id="ref-mantash2026" class="csl-entry" role="listitem">
+Mantash, Mahdi, and Stephanie Evert. 2026. <span>“Combining <span>PCA</span> and <span>GLM</span> to Overcome Data Sparsity in the Multivariate Analysis of Linguistic Variation.”</span> Abstract, Annual Conference of the German Linguistic Society (DGfS), Trier. <a href="https://www.uni-trier.de/fileadmin/fb2/DGF/AGs/AG09/DGfS2026_AG9_04_Mantash_Evert.pdf">https://www.uni-trier.de/fileadmin/fb2/DGF/AGs/AG09/DGfS2026_AG9_04_Mantash_Evert.pdf</a>.
+</div>
+<div id="ref-martinelli2024" class="csl-entry" role="listitem">
+Martinelli, Giuliano, Edoardo Barba, and Roberto Navigli. 2024. <span>“Maverick: <span>Efficient</span> and Accurate Coreference Resolution Defying Recent Trends.”</span> In <em>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</em>, 13380–94. Bangkok: Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2024.acl-long.722">https://doi.org/10.18653/v1/2024.acl-long.722</a>.
+</div>
+<div id="ref-mezza2018" class="csl-entry" role="listitem">
+Mezza, Stefano, Alessandra Cervone, Evgeny Stepanov, Giuliano Tortoreto, and Giuseppe Riccardi. 2018. <span>“<span>ISO</span>-Standard Domain-Independent Dialogue Act Tagging for Conversational Agents.”</span> In <em>Proceedings of the 27th International Conference on Computational Linguistics</em>, edited by Emily M. Bender, Leon Derczynski, and Pierre Isabelle, 3539–51. Santa Fe, New Mexico: Association for Computational Linguistics. <a href="https://aclanthology.org/C18-1300/">https://aclanthology.org/C18-1300/</a>.
+</div>
+<div id="ref-mohiuddin2019" class="csl-entry" role="listitem">
+Mohiuddin, Tasnim, Thanh-Tung Nguyen, and Shafiq Joty. 2019. <span>“Adaptation of Hierarchical Structured Models for Speech Act Recognition in Asynchronous Conversation.”</span> In <em>Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)</em>, 1326–36. Minneapolis, Minnesota: Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/N19-1134">https://doi.org/10.18653/v1/N19-1134</a>.
+</div>
+<div id="ref-nini2017" class="csl-entry" role="listitem">
+Nini, Andrea. 2017. <span>“Register Variation in Malicious Forensic Texts.”</span> <em>International Journal of Speech, Language and the Law</em> 24 (1): 99–126. <a href="https://doi.org/10.1558/ijsll.30173">https://doi.org/10.1558/ijsll.30173</a>.
+</div>
+<div id="ref-pei2021" class="csl-entry" role="listitem">
+Pei, Jiaxin, and David Jurgens. 2021. <span>“Measuring Sentence-Level and Aspect-Level (Un)certainty in Science Communications.”</span> In <em>Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing</em>, 9959–10011. Online; Punta Cana, Dominican Republic: Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2021.emnlp-main.784">https://doi.org/10.18653/v1/2021.emnlp-main.784</a>.
+</div>
+<div id="ref-prabhakaran2012lrec" class="csl-entry" role="listitem">
+Prabhakaran, Vinodkumar, Huzaifa Neralwala, Owen Rambow, and Mona Diab. 2012. <span>“Annotations for Power Relations on Email Threads.”</span> In <em>Proceedings of the Eighth International Conference on Language Resources and Evaluation (LREC’12)</em>, 806–11. Istanbul: European Language Resources Association. <a href="https://aclanthology.org/L12-1597/">https://aclanthology.org/L12-1597/</a>.
+</div>
+<div id="ref-prabhakaran2012naacl" class="csl-entry" role="listitem">
+Prabhakaran, Vinodkumar, Owen Rambow, and Mona Diab. 2012. <span>“Predicting Overt Display of Power in Written Dialogs.”</span> In <em>Proceedings of the 2012 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies</em>, 518–22. Montr<span>é</span>al: Association for Computational Linguistics. <a href="https://aclanthology.org/N12-1057/">https://aclanthology.org/N12-1057/</a>.
+</div>
+<div id="ref-reimers2019" class="csl-entry" role="listitem">
+Reimers, Nils, and Iryna Gurevych. 2019. <span>“Sentence-<span>BERT</span>: <span>Sentence</span> Embeddings Using <span>Siamese</span> <span>BERT</span>-Networks.”</span> In <em>Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)</em>, 3982–92. Hong Kong: Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/D19-1410">https://doi.org/10.18653/v1/D19-1410</a>.
+</div>
+<div id="ref-repke2018" class="csl-entry" role="listitem">
+Repke, Tim, and Ralf Krestel. 2018. <span>“Bringing Back Structure to Free Text Email Conversations with Recurrent Neural Networks.”</span> In <em>Advances in Information Retrieval: 40th European Conference on IR Research, ECIR 2018</em>, 10772:114–26. Lecture Notes in Computer Science. Cham: Springer. <a href="https://doi.org/10.1007/978-3-319-76941-7_9">https://doi.org/10.1007/978-3-319-76941-7_9</a>.
+</div>
+<div id="ref-sappelli2016" class="csl-entry" role="listitem">
+Sappelli, Maya, Gabriella Pasi, Suzan Verberne, Maaike de Boer, and Wessel Kraaij. 2016. <span>“Assessing e-Mail Intent and Tasks in e-Mail Messages.”</span> <em>Information Sciences</em> 358-359: 1–17. <a href="https://doi.org/10.1016/j.ins.2016.03.002">https://doi.org/10.1016/j.ins.2016.03.002</a>.
+</div>
+<div id="ref-srinivasan2022" class="csl-entry" role="listitem">
+Srinivasan, Anirudh, and Eunsol Choi. 2022. <span>“<span>TyDiP</span>: <span>A</span> Dataset for Politeness Classification in Nine Typologically Diverse Languages.”</span> In <em>Findings of the Association for Computational Linguistics: EMNLP 2022</em>, 5723–38. Abu Dhabi: Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2022.findings-emnlp.420">https://doi.org/10.18653/v1/2022.findings-emnlp.420</a>.
+</div>
+<div id="ref-srivastava2023" class="csl-entry" role="listitem">
+Srivastava, Saurabh, Gaurav Singh, Shou Matsumoto, Ali Raz, Paulo Costa, Joshua Poore, and Ziyu Yao. 2023. <span>“MailEx: <span>Email</span> Event and Argument Extraction.”</span> In <em>Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing</em>, 12964–87. Singapore: Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2023.emnlp-main.801">https://doi.org/10.18653/v1/2023.emnlp-main.801</a>.
+</div>
+<div id="ref-taniguchi2020" class="csl-entry" role="listitem">
+Taniguchi, Motoki, Yoshihiro Ueda, Tomoki Taniguchi, and Tomoko Ohkuma. 2020. <span>“A Large-Scale Corpus of <span>E</span>-Mail Conversations with Standard and Two-Level Dialogue Act Annotations.”</span> In <em>Proceedings of the 28th International Conference on Computational Linguistics</em>, 4969–80. Barcelona: International Committee on Computational Linguistics. <a href="https://doi.org/10.18653/v1/2020.coling-main.436">https://doi.org/10.18653/v1/2020.coling-main.436</a>.
+</div>
+<div id="ref-tunstall2022" class="csl-entry" role="listitem">
+Tunstall, Lewis, Nils Reimers, Unso Eun Seo Jo, Luke Bates, Daniel Korat, Moshe Wasserblat, and Oren Pereg. 2022. <span>“Efficient Few-Shot Learning Without Prompts.”</span> arXiv:2209.11055. <a href="https://doi.org/10.48550/arXiv.2209.11055">https://doi.org/10.48550/arXiv.2209.11055</a>.
+</div>
+<div id="ref-vanbuskirk2023" class="csl-entry" role="listitem">
+Van Buskirk, Ian, Aaron Clauset, and Daniel B. Larremore. 2023. <span>“An Open-Source Cultural Consensus Approach to Name-Based Gender Classification.”</span> In <em>Proceedings of the Seventeenth International AAAI Conference on Web and Social Media (ICWSM 2023)</em>, 17:866–77. AAAI Press. <a href="https://doi.org/10.1609/icwsm.v17i1.22195">https://doi.org/10.1609/icwsm.v17i1.22195</a>.
+</div>
+<div id="ref-wang2019" class="csl-entry" role="listitem">
+Wang, Wei, Saghar Hosseini, Ahmed Hassan Awadallah, Paul N. Bennett, and Chris Quirk. 2019. <span>“Context-Aware Intent Identification in Email Conversations.”</span> In <em>Proceedings of the 42nd International ACM SIGIR Conference on Research and Development in Information Retrieval</em>. ACM. <a href="https://doi.org/10.1145/3331184.3331260">https://doi.org/10.1145/3331184.3331260</a>.
+</div>
+<div id="ref-yeh2006" class="csl-entry" role="listitem">
+Yeh, Jen-Yuan, and Aaron Harnly. 2006. <span>“Email Thread Reassembly Using Similarity Matching.”</span> In <em>Proceedings of the Third Conference on Email and Anti-Spam (CEAS 2006)</em>. Mountain View, CA. <a href="https://doi.org/10.7916/D8J3921Q">https://doi.org/10.7916/D8J3921Q</a>.
+</div>
+<div id="ref-zaratiana2026" class="csl-entry" role="listitem">
+Zaratiana, Urchade, Ash Lewis, and George Hurn-Maloney. 2026. <span>“<span>GLiNER2-PII</span>: <span>A</span> Multilingual Model for Personally Identifiable Information Extraction.”</span> arXiv:2605.09973. <a href="https://doi.org/10.48550/arXiv.2605.09973">https://doi.org/10.48550/arXiv.2605.09973</a>.
+</div>
+<div id="ref-zaratiana2024" class="csl-entry" role="listitem">
+Zaratiana, Urchade, Nadi Tomeh, Pierre Holat, and Thierry Charnois. 2024. <span>“<span>GLiNER</span>: <span>Generalist</span> Model for Named Entity Recognition Using Bidirectional Transformer.”</span> In <em>Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)</em>, 5364–76. Mexico City: Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2024.naacl-long.300">https://doi.org/10.18653/v1/2024.naacl-long.300</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/zackbatist\.info\/CITF-emails\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>This page is built with ❤️ and <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
