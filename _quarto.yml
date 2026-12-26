@@ -50,6 +50,8 @@ website:
       - section: Notes
         href: notes/index.qmd
         contents:
+          - href: notes/models/index.qmd
+            text: Models for the CITF Emails
           - href: notes/rhetorical-groups/index.qmd
             text: Deriving Rhetorical Groups from Linguistic Features
           - href: notes/study-design/index.qmd

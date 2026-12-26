@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 594 270" font-family="Helvetica, Arial, sans-serif">
+<rect width="594" height="270" fill="#fff"/>
+<defs><marker id="ahp" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#7d3c98"/></marker></defs>
+<rect x="8.0" y="8.0" width="452.0" height="254.0" rx="0" fill="#fff" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="14.0" y="14.0" width="440.0" height="16.0" rx="0" fill="#daebe1" stroke="none" stroke-width="1"/>
+<text x="20.0" y="25.5" font-size="9.5" fill="#222" font-weight="normal" text-anchor="start" xml:space="preserve">Hi Sam,</text>
+<rect x="14.0" y="30.0" width="440.0" height="16.0" rx="0" fill="#daebe1" stroke="none" stroke-width="1"/>
+<text x="20.0" y="41.5" font-size="9.5" fill="#222" font-weight="normal" text-anchor="start" xml:space="preserve">Thanks for sending the signed agreement. Could you also send</text>
+<rect x="14.0" y="46.0" width="440.0" height="16.0" rx="0" fill="#daebe1" stroke="none" stroke-width="1"/>
+<text x="20.0" y="57.5" font-size="9.5" fill="#222" font-weight="normal" text-anchor="start" xml:space="preserve">the data dictionary for the baseline survey by Friday?</text>
+<rect x="14.0" y="62.0" width="440.0" height="16.0" rx="0" fill="#daebe1" stroke="none" stroke-width="1"/>
+<text x="20.0" y="73.5" font-size="9.5" fill="#222" font-weight="normal" text-anchor="start" xml:space="preserve">Best,</text>
+<rect x="14.0" y="78.0" width="440.0" height="16.0" rx="0" fill="#eae2f4" stroke="none" stroke-width="1"/>
+<text x="20.0" y="89.5" font-size="9.5" fill="#222" font-weight="normal" text-anchor="start" xml:space="preserve">Alex Doe</text>
+<rect x="14.0" y="94.0" width="440.0" height="16.0" rx="0" fill="#eae2f4" stroke="none" stroke-width="1"/>
+<text x="20.0" y="105.5" font-size="9.5" fill="#222" font-weight="normal" text-anchor="start" xml:space="preserve">Data Manager, Example Study</text>
+<rect x="14.0" y="110.0" width="440.0" height="16.0" rx="0" fill="#eae2f4" stroke="none" stroke-width="1"/>
+<text x="20.0" y="121.5" font-size="9.5" fill="#222" font-weight="normal" text-anchor="start" xml:space="preserve">alex.doe@example.org | 555-0100</text>
+<rect x="14.0" y="126.0" width="440.0" height="16.0" rx="0" fill="#dfebf4" stroke="none" stroke-width="1"/>
+<text x="20.0" y="137.5" font-size="9.5" fill="#222" font-weight="normal" text-anchor="start" xml:space="preserve">&lt;img src="logo.png"&gt;</text>
+<rect x="14.0" y="142.0" width="440.0" height="16.0" rx="0" fill="#f4dedc" stroke="none" stroke-width="1"/>
+<text x="20.0" y="153.5" font-size="9.5" fill="#222" font-weight="normal" text-anchor="start" xml:space="preserve">Sent from my phone</text>
+<rect x="14.0" y="158.0" width="440.0" height="16.0" rx="0" fill="#f4dedc" stroke="none" stroke-width="1"/>
+<text x="20.0" y="169.5" font-size="9.5" fill="#222" font-weight="normal" text-anchor="start" xml:space="preserve">This message may contain confidential information. If you are</text>
+<rect x="14.0" y="174.0" width="440.0" height="16.0" rx="0" fill="#f4dedc" stroke="none" stroke-width="1"/>
+<text x="20.0" y="185.5" font-size="9.5" fill="#222" font-weight="normal" text-anchor="start" xml:space="preserve">not the intended recipient, please delete it.</text>
+<rect x="14.0" y="190.0" width="440.0" height="16.0" rx="0" fill="#e7e8e9" stroke="none" stroke-width="1"/>
+<text x="20.0" y="201.5" font-size="9.5" fill="#222" font-weight="normal" text-anchor="start" xml:space="preserve">&lt;data_request_form.pdf&gt;</text>
+<rect x="14.0" y="206.0" width="440.0" height="16.0" rx="0" fill="#f2e9d6" stroke="none" stroke-width="1"/>
+<text x="20.0" y="217.5" font-size="9.5" fill="#222" font-weight="normal" text-anchor="start" xml:space="preserve">On Monday, Sam Lee &lt;sam.lee@example.org&gt; wrote:</text>
+<rect x="14.0" y="222.0" width="440.0" height="16.0" rx="0" fill="#f2e9d6" stroke="none" stroke-width="1"/>
+<text x="20.0" y="233.5" font-size="9.5" fill="#222" font-weight="normal" text-anchor="start" xml:space="preserve">&gt; Please find the signed agreement attached. Let me know if</text>
+<rect x="14.0" y="238.0" width="440.0" height="16.0" rx="0" fill="#f2e9d6" stroke="none" stroke-width="1"/>
+<text x="20.0" y="249.5" font-size="9.5" fill="#222" font-weight="normal" text-anchor="start" xml:space="preserve">&gt; anything is missing.</text>
+<path d="M468,16 h5 V76 h-5" fill="none" stroke="#2f8f5b" stroke-width="1.2"/>
+<text x="479.0" y="49.5" font-size="10" fill="#2f8f5b" font-weight="bold" text-anchor="start">Authored</text>
+<path d="M468,80 h5 V124 h-5" fill="none" stroke="#8a5cc4" stroke-width="1.2"/>
+<text x="479.0" y="105.5" font-size="10" fill="#8a5cc4" font-weight="bold" text-anchor="start">Signature</text>
+<path d="M468,128 h5 V140 h-5" fill="none" stroke="#4b8fc4" stroke-width="1.2"/>
+<text x="479.0" y="137.5" font-size="10" fill="#4b8fc4" font-weight="bold" text-anchor="start">Markup</text>
+<path d="M468,144 h5 V188 h-5" fill="none" stroke="#c2453d" stroke-width="1.2"/>
+<text x="479.0" y="169.5" font-size="10" fill="#c2453d" font-weight="bold" text-anchor="start">Banner</text>
+<path d="M468,192 h5 V204 h-5" fill="none" stroke="#7a7f85" stroke-width="1.2"/>
+<text x="479.0" y="201.5" font-size="10" fill="#7a7f85" font-weight="bold" text-anchor="start">Other</text>
+<path d="M468,208 h5 V252 h-5" fill="none" stroke="#b7871a" stroke-width="1.2"/>
+<text x="479.0" y="233.5" font-size="10" fill="#b7871a" font-weight="bold" text-anchor="start">Quoted</text>
+</svg>

@@ -1,0 +1,372 @@
+---
+title: "Models for the CITF emails"
+subtitle: "Trained models and statistical models for preparing the corpus, coding rhetoric, functions and actions, and relating them"
+date: 2026-11-24
+date-modified: 2026-11-24
+tbl-cap-location: bottom
+link-citations: true
+format:
+  html:
+    toc-depth: 3
+  pdf:
+    toc-depth: 3
+    include-in-header:
+      text: |
+        \usepackage{etoolbox}
+        \AtBeginEnvironment{longtable}{\footnotesize}
+        \renewcommand{\arraystretch}{1.15}
+        \usepackage{caption}
+        \captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+        \AtBeginEnvironment{longtable}{\setlength{\LTcapwidth}{\linewidth}}
+bibliography: references.bib
+---
+
+# Introduction
+
+The study design treats each CITF project as a graph of its emails, people, focal objects and events, and codes the authored text for rhetoric, functions and actions. Each step in building that graph, from threading and zoning the emails to detecting mentions, coding sentences and relating the codes, rests on prior computational work. The tools reviewed here have released weights or documented rules and peer-reviewed evaluations, and all of them run on the lab's servers.
+
+![Steps in preparing the corpus, coding rhetoric, functions and actions, and relating them, with the tools for each.](figures/pipeline.svg){#fig-pipeline}
+
+The CITF emails are the administrative correspondence of a research consortium, written by people in many roles and institutions. The closest training data come from corporate email, mostly Enron, from technical and standards mailing lists, and from chat and spoken dialogue.
+
+# Preparing the corpus {#sec-corpus}
+
+The corpus is the set of study emails from the message and recipient tables, with the graph of people, projects, focal objects and events around them. Each email belongs to a thread, and its body comprises an authored zone containing the text the sender wrote and separate zones containing signatures, banners, quoted text and other material. The sentences of the authored zone are the unit of every code. Coders and taggers read only de-identified text. The people, institutions, projects, focal objects and events in an email's text are nodes in the graph. Each person node holds a gender, derived from stated pronouns or an estimate based on the name.
+
+## Threading
+
+Threads give each email its place in a conversation, so "Yes, I can send it on Thursday" reads as an answer to the request before it, and reply times and follow-ups become measurable. Email threading links each email to its parent by the text the two share.
+
+@yeh2006 matched each email's quoted text against earlier emails. @jamison2013 classified pairs of emails as belonging to the same thread or not, by the similarity of their non-quoted text, and released the Enron Threads Corpus of 70,178 threads. @dehghani2013 trained a model to reconstruct the reply structure of email threads. Jamison and Gurevych worked on emails stripped of both headers and quoted text. The CITF emails lack headers but keep their quoted text, so similarity of non-quoted text applies where a reply quotes nothing. The same matching extends to the CITF emails through sentence embeddings and through the pairwise reply models of conversation disentanglement in chat.
+
+**Task.** A thread is a chain of emails joined by replies and forwards, in which each reply or forward links to the email it answers or passes on. The source data hold no reply, forward or message identifiers, so each link rests on the subject line, the quoted text and the timing.
+
+**Test.** Each method's links against a sample of replies linked by hand, in `corpus/tests/threading/`.
+
+### Sentence-BERT {.unnumbered}
+
+Sentence-BERT [@reimers2019] embeds passages as vectors. The cosine similarity between a reply's quoted zone and a candidate parent's authored zone stays high when a writer edits, truncates or reformats the quoted text.
+
+Sentence-BERT is a general model with no training on email. Its similarity score matches the confidence on each reply edge in the data model.
+
+### Conversation disentanglement {.unnumbered}
+
+In conversation disentanglement, the closest neighbouring task, each message has a link to the earlier message it replies to. @kummerfeld2019 annotated 77,563 chat messages with reply-structure graphs and trained a model to link each message to its parent. Kummerfeld and colleagues' model is specific to chat, though a pairwise design suits email too.
+
+## Zoning
+
+Zoning keeps signatures, disclaimers and quoted text out of the codes, so each code describes what the sender wrote in that email, and quoted text counts once, in the email that first held it. Email zoning divides each body into the text the sender wrote and the material around it. Chipmunk and Okapi share one set of segment classes from technical mailing lists, and Quagga comes from earlier work on Enron and Apache mailing lists. On CITF emails, the errors of Chipmunk and Okapi both fall on signatures classed as authored text.
+
+**Task.** Each email body has an authored zone, holding the text the sender wrote, and signature, banner, quoted, other and markup zones. Coders and taggers read only the authored zone.
+
+**Test.** Chipmunk against Okapi, and Chipmunk against a coder on held-out emails, in `corpus/tests/zoning/`.
+
+![An invented email with its zones.](figures/zoning.svg){#fig-zoning}
+
+### Chipmunk {.unnumbered}
+
+Chipmunk [@bevendorff2020] is a neural email segmenter trained on technical mailing lists, with 15 segment classes. Chipmunk, with five correction rules and the regular expressions, has 98.7% precision and 97.1% recall for authored lines on 40 held-out CITF emails. Its remaining errors on CITF emails are mostly banners and disclaimers classed as authored text, and whole signatures classed as authored text when no closing precedes them.
+
+### Okapi {.unnumbered}
+
+Okapi [@jardim2021] extends Chipmunk's classes to several languages, and its authors released no trained model. On five CITF emails, Okapi misclassified whole signature blocks as authored text.
+
+### Quagga {.unnumbered}
+
+Quagga [@repke2018] is an earlier recurrent neural segmenter, trained on Enron emails and on emails from the mailing lists of the Apache Software Foundation. Its authors released the code with both sets of emails, annotated with two zones or with five. Quagga's annotated emails are a second set of emails outside the CITF corpus, with zones marked by hand.
+
+## Segmentation
+
+Sentences give every code a precise location, so one email can carry a request, a confirmation and a hedge, each on its own sentence, and each code traces back to its characters in the raw body. Sentence boundaries rest either on punctuation or on the words around them. Lists of variables, bulleted requests and sign-off names in the CITF emails often end without sentence punctuation.
+
+**Task.** Sentences are the unit of coding. Each sentence of an authored zone has character offsets into the raw body, and every code belongs to a sentence.
+
+**Test.** The split sentences against boundaries marked by hand in a sample of emails, in `corpus/tests/segmentation/`.
+
+![An invented authored zone with the sentence boundaries from splitting on punctuation and from an illustrative SaT split, and the resulting sentences with their character offsets.](figures/segmentation.svg){#fig-segmentation}
+
+### SaT and the spaCy sentencizer {.unnumbered}
+
+Segment any Text (SaT) [@frohmann2024] is a sentence segmenter that its authors pretrained on text with punctuation removed and noise added, so its boundaries depend on the words themselves. Across eight corpora, SaT had higher scores than every baseline, including strong LLMs, with the largest margin on poorly formatted text. It covers 85 languages and is on PyPI under the MIT licence. spaCy's sentencizer splits on punctuation.
+
+With punctuation as the only boundary, these run together as one sentence. SaT's training on text without punctuation matches that case, and its coverage includes French.
+
+## Language
+
+A language label on each email keeps French text away from the English-only tools, and translation brings the French emails into the same codes as the English ones. Some CITF emails are in French, in a share not yet measured. Language identification labels each authored zone, and machine translation gives the English-only tools an English version of each French email.
+
+**Task.** Each email's authored zone gets a language label, since MFTE and the other English-only tools read only English text.
+
+**Test.** GlotLID's labels against a hand-checked sample of emails, with the share of French emails by project.
+
+### GlotLID {.unnumbered}
+
+GlotLID [@kargaran2023] is a fastText language identifier. In its authors' tests, balancing F1 against the false positive rate, its scores were higher than those of CLD3, fastText's own identifier, OpenLID and NLLB's identifier.
+
+### OPUS-MT {.unnumbered}
+
+Helsinki-NLP's OPUS-MT French to English model translates on a local GPU. The English-only tools read the original English emails or translations of the French ones, and the provenance record of each code on a translation notes the translation.
+
+## De-identification
+
+With de-identified text, coders and taggers work on the emails without seeing who wrote them, and one pseudonym for each person keeps that person's emails linked across the corpus. Recognizers mark the names, email addresses and URLs that a pseudonym lookup table misses. Names in greetings and signatures, and names in French emails, are the hard cases on CITF emails.
+
+**Task.** Coders and readers see text in which every personal name, email address and URL is a pseudonym or placeholder, with one pseudonym for each person across the corpus and an offset map back to the raw body. The pseudonym lookup table, built from email addresses and the names in the project information, covers people independently of any recognizer.
+
+**Test.** The names that remain in a sample of emails, in `corpus/tests/de-identification/`.
+
+### Presidio {.unnumbered}
+
+Presidio replaces names, email addresses and URLs, and it takes additional recognizers. Presidio's recognizers are least reliable on these names.
+
+### GLiNER2-PII {.unnumbered}
+
+@zaratiana2026 fine-tuned GLiNER2-PII on a multilingual corpus of 4,910 synthetic texts to mark 42 kinds of personal information at the level of characters. On their benchmark, its span-level F1 was the highest of five systems. GLiNER2-PII's training texts are synthetic, so its performance on CITF greetings and signatures is unknown.
+
+## Detecting actors, objects and events
+
+Mentions connect each sentence to the people, institutions, projects, focal objects and events it concerns, so codes can be compared by focal object and traced around an event. Named entity recognition marks spans of text with entity types, and coreference resolution groups the spans that refer to the same thing. People and institutions fit standard entity types. Projects, focal objects and events need patterns from the project information or labels written for them, and pronouns and short forms of focal objects need coreference.
+
+**Task.** A mention edge runs from a sentence to each person, institution, project, focal object or event that appears in it.
+
+**Test.** Precision and recall for each kind of actor, object and event against a coded sample, in `corpus/tests/detection/`.
+
+![An invented passage, with each mention marked by its detector and labelled with its type, and Maverick's link from a pronoun to its focal object.](figures/detection.svg){#fig-detection}
+
+### spaCy and EntityRuler {.unnumbered}
+
+spaCy's general English models cover people, organizations, places and dates, and EntityRuler patterns from the project information add study IDs, acronyms, PI names, institutions and focal objects. Focal objects such as the data sharing agreement and core data elements are not standard entity types. spaCy's models have no label for them, and the EntityRuler patterns match only their listed forms.
+
+### GLiNER {.unnumbered}
+
+GLiNER [@zaratiana2024] takes entity types as plain labels at prediction time, such as "data sharing agreement" or "contracts office", with no training data. In its authors' zero-shot evaluations, its scores on several NER benchmarks were higher than those of ChatGPT and of fine-tuned LLMs. It has an English version on DeBERTa-v3-large and a multilingual version on mDeBERTa-v3. Misspellings, paraphrases and French forms of focal objects fall outside the EntityRuler patterns, within the reach of GLiNER's labels.
+
+### Maverick {.unnumbered}
+
+Coreference resolution groups the expressions in a text that refer to the same thing, such as "the DSA", "the agreement" and "it", into one cluster. Maverick [@martinelli2024] resolves coreference in two passes over a text. The first pass finds the mentions, marking each word that starts one and then the word where it ends. The second pass scores each mention against every earlier mention as a possible antecedent, with a separate scorer for each kind of pair, such as two pronouns, a pronoun and a name, or two phrases with the same words. Each mention joins the cluster of its highest-scoring antecedent, and a mention with no likely antecedent starts a new cluster. Its authors reported the best published score on the CoNLL-2012 benchmark.
+
+Pronouns and short forms such as "the agreement" name no focal object. When "it" falls in the same cluster as "the DSA", the mention edge from the sentence holding "it" points to the data sharing agreement. Maverick's clusters stay within the text it receives, so a pronoun whose referent appears only in the parent email stays unresolved unless the input includes that email. None of Maverick's training corpora is email.
+
+## Gender
+
+With a gender on each person node, rhetoric, functions and actions can be compared across genders. Name-based estimates assign a gender from a first name, either from a dictionary or as a probability across many sources. For people without stated pronouns or a profile, the name is the only source.
+
+**Task.** Each person node holds a gender, derived from stated pronouns or a profile where these exist and otherwise from an estimate based on the name, with the source of each value. Stated pronouns come from signatures, such as "(she/her)" or "Pronouns: they/them".
+
+**Test.** The estimates against stated pronouns or profiles, for the people who have both.
+
+### nomquamgender and gender_guesser {.unnumbered}
+
+gender_guesser classifies first names from a fixed dictionary. nomquamgender [@vanbuskirk2023] gives the probability that a name belongs to someone gendered female, from 36 public sources covering more than 150 countries, and its authors found it competitive with paid services. They frame the estimate as a reflection of how gender is likely to have structured a person's life.
+
+People in the CITF corpus have names from many countries, and nomquamgender's sources cover more of them than gender_guesser's dictionary. Its probability matches the data model's record of how much each gender breakdown rests on estimates.
+
+# Coding rhetoric, functions and actions {#sec-coding}
+
+## Rhetoric
+
+Rhetorical groups describe how each sentence is written, apart from what it concerns or what it does, so differences in style across roles, projects and stages become measurable. The rhetorical groups come from a factor analysis of MFTE features across the CITF emails, set out in the [rhetorical groups note](../rhetorical-groups/index.qmd). ConvoKit's politeness strategies are a second set of codes. pybiber and en_docusco_spacy give established dimensions and categories for comparison, and the certainty model, the formality ranker, TyDiP and Prabhakaran's typology concern constructs close to the rhetorical groups.
+
+**Task.** Every authored sentence carries the score and presence of each rhetorical group, and the presence and count of each politeness strategy.
+
+**Test.** The hand check of MFTE's tags, the blind sorting check, the stability test across projects, and the comparisons with Biber's 1988 dimensions and the DocuScope rhetorical groups, in `coding/rhetoric/tests/`. Correlations with the certainty and formality scores add a check on the names, since a group built on modals and hedges belongs with low certainty and a group built on contractions and personal pronouns with low formality.
+
+### MFTE {.unnumbered}
+
+MFTE [@lefoll2025] tags more than 100 lexico-grammatical and semantic features in each authored sentence, by regular expressions on tokens and part-of-speech tags from Stanza, so every tag traces to a documented rule. A factor analysis of the presence of MFTE features across emails, with email length removed from each feature, gives the CITF dimensions, and each pole whose name passes the blind sorting check is a rhetorical group. The factor analysis is a statistical model of the CITF emails themselves and has no trained weights.
+
+MFTE's evaluation covered published registers, not email, and CITF emails carry bulleted requests, lists of variables and text without sentence punctuation. MFTE reads English only.
+
+### ConvoKit politeness strategies {.unnumbered}
+
+ConvoKit's politeness module [@danescu2013; @chang2020] marks 21 strategies from Brown and Levinson's [-@brownlevinson1987] account of politeness from a spaCy dependency parse. ConvoKit's strategies come from a corpus of requests, and much of the CITF correspondence consists of requests for data, documents and signatures. ConvoKit reads English only.
+
+### pybiber and en_docusco_spacy {.unnumbered}
+
+pybiber scores emails above 100 tokens on Biber's 1988 dimensions [@biber1988], and en_docusco_spacy tags the DocuScope categories [@kaufer2004] behind the DocuScope rhetorical groups, after @brown2022. Their scores are the comparison points for the CITF dimensions and the rhetorical groups in the test.
+
+### Certainty model {.unnumbered}
+
+@pei2021 annotated 2,167 scientific findings for certainty at the level of the sentence and of its aspects, found that the number of hedges explains certainty only in part, and released the model. The certainty model comes from scientific findings, close to the research setting of the CITF emails.
+
+### Formality ranker {.unnumbered}
+
+@dementieva2023 fine-tuned multilingual models on X-FORMAL, which covers English, French, Italian and Brazilian Portuguese, and released an mDeBERTa formality ranker. The formality ranker reads French as well as English.
+
+### TyDiP {.unnumbered}
+
+In TyDiP, @srinivasan2022 annotated 500 sentences in each of nine languages, French among them, for three levels of politeness, and found the judgements of multilingual models across languages well below human accuracy. A model trained on TyDiP reads French as well as English.
+
+### Power typology {.unnumbered}
+
+@prabhakaran2012lrec annotated 122 Enron threads for four kinds of power relation, namely hierarchical power, situational power, influence and control of communication, and their classifier of overt displays of power had an F-measure of 55.6 without gold dialogue acts [@prabhakaran2012naacl]. Prabhakaran's typology bears on the sender's role in each email and on escalation by the task force director.
+
+## Functions
+
+Function codes tie each sentence to the task it concerns, so the emails about one task, such as obtaining ethics approval, can be followed through a project and compared across projects. Prior work on tasks in email offers no labels for data sharing tasks.
+
+@sappelli2016 built classifiers for tasks in email with a coarse taxonomy of their own, and @wang2019 built sentence-level intent models, neither with released weights. @ailon2013 linked machine-generated emails beyond their threads by the user action behind them. Every function code therefore rests on coded CITF sentences, and NLI classifiers and SetFit need few of them. Linking text to its task of concern rests on sentence embeddings and on the mentions of study IDs, focal objects, attachments and events.
+
+**Task.** A function code is the kind of task that a sentence concerns, such as obtaining ethics approval, and each instance of a task in one project is a task of concern.
+
+**Test.** Each model's labels against held-out CITF sentences coded by hand, with precision and recall for each function code, in `coding/functions/tests/`.
+
+### NLI classifiers {.unnumbered}
+
+A zero-shot classifier built on natural language inference (NLI) takes each function code as a hypothesis, such as "This sentence is about obtaining ethics approval", and scores whether each sentence entails it. @laurer2024 showed that NLI models need far fewer coded examples than standard classifiers for the same performance, and their universal classifier, trained on 33 datasets with 389 classes, had zero-shot scores 9.4% higher than NLI-only models [@laurer2023]. The NLI classifiers' training data hold general topics and stances, and hypotheses for CITF tasks are new to them.
+
+### SetFit and small-text {.unnumbered}
+
+SetFit [@tunstall2022] fine-tunes a Sentence-BERT model on pairs of coded sentences and then fits a classification head. Its authors report that with eight labelled examples per class on a sentiment dataset of customer reviews, SetFit was competitive with RoBERTa-Large fine-tuned on the full training set of 3,000 examples. The small-text library picks the sentences to code next by active learning. SetFit learns from the CITF sentences alone.
+
+## Actions
+
+Action codes record what each sentence does, so requests can be matched to their confirmations and deliveries, and delays and follow-ups counted. Work on acts in email codes sentences or emails for requests, proposals, deliveries, commitments and similar acts.
+
+@cohen2004 trained classifiers for email speech acts such as requests, proposals, deliveries and commitments. @lampert2010 detected requests more accurately once they divided each email into zones. @azarbonyad2019 showed that commitment models trained on one email corpus lose much of their accuracy on another. @lin2018 annotated emails for the action a recipient will take. In MailEx, @srivastava2023 annotated 1,500 threads for ten event types, among them forms of requesting, delivering and amending, and found email event extraction far from solved. Azarbonyad and colleagues' loss of accuracy between email corpora applies to any model trained on Enron or the IETF and used on CITF emails, and none of these studies released a model ready to apply. The authored zone of each CITF email is already apart from its other zones, as in Lampert and colleagues' work. The ISO 24617-2 taggers and LEDA come from dialogue act annotation of Enron and of IETF mailing lists.
+
+**Task.** An action code is the act a writer performs in a sentence, such as a request or a confirmation.
+
+**Test.** Each model's labels against held-out CITF sentences coded by hand, with precision and recall for each action code and MailEx's request, deliver and amend types as a comparison, in `coding/actions/tests/`.
+
+![An invented thread, with an ISO 24617-2 communicative function on each authored sentence and the reply links between emails. "Yes, I can send it on Thursday." accepts a request only as a reply to the first email.](figures/actions.svg){#fig-actions}
+
+### ISO 24617-2 taggers and Mohiuddin's models {.unnumbered}
+
+@mezza2018 trained dialogue act taggers on ISO 24617-2 [@iso24617-2]. @taniguchi2020 annotated more than 6,000 messages and 35,000 sentences from more than 2,000 Enron threads with ISO 24617-2. Among their baselines, BERT scored highest but below human agreement, and a model trained on the corpus kept its accuracy in other asynchronous domains. @mohiuddin2019 combined a hierarchical LSTM with a conditional random field, so the act of each sentence depends on the acts around it, and adapted their models from labelled spoken dialogue to forums and email.
+
+Enron is one company. Taniguchi's corpus has no public download.
+
+### LEDA {.unnumbered}
+
+In LEDA, @karan2023 labelled emails from the public mailing lists of the Internet Engineering Task Force with decision-oriented dialogue acts. The IETF is a standards body that coordinates through mailing lists, closer in kind to a research consortium than Enron. Karan and colleagues argue that the in-house emails of one closed company do not represent large distributed groups.
+
+# Relating rhetoric, functions and actions {#sec-relating}
+
+## Mixed models
+
+**Prior work.** In mixed models of the codes against context, sender and project enter as random effects, which holds personal style and project circumstances apart from the codes. Bambi [@capretto2022], built on PyMC, fits generalized linear mixed models with crossed random effects in a formula syntax close to R's, in Python.
+
+**Fit to the CITF emails.** The presence of a rhetorical group, politeness strategy or action code in a sentence is binary, which calls for a logistic mixed model with crossed random effects for sender and project.
+
+## Relational event models
+
+**Prior work.** In a relational event model [@butts2008], each email is an event from a sender to recipients at a time, and the rate of the next event depends on earlier events and on covariates. Butts's relevent package is in R and eventnet is in Java.
+
+**Fit to the CITF emails.** The integration questions about webinars, escalation and follow-ups concern timing. A webinar, a message from the task force director or a run of follow-ups enters a relational event model as a covariate on the rate at which a project's people write and reply, with no fixed windows before and after the event.
+
+![An invented project's emails by role over time, with a webinar and a message from the task force director as covariates on the rate of emails.](figures/rem.svg){#fig-rem}
+
+## Survival analysis
+
+**Prior work.** lifelines [@davidsonpilon2019] fits Kaplan-Meier curves and Cox models in Python, with errors clustered by group.
+
+**Fit to the CITF emails.** The time from the first data request to the DSA signing, and from one milestone to the next, suits survival analysis, with projects that never reach a milestone as censored cases and errors clustered by institution or contracts officer.
+
+## Process mining and sequence analysis
+
+**Prior work.** pm4py builds process maps from an event table in Python. TraMineR [@gabadinho2011] has the fullest set of sequence dissimilarities and plots, and it is in R.
+
+**Fit to the CITF emails.** The process map shows the paths from one action to the next within each project, and sequence analysis compares those paths across projects.
+
+# Other models {#sec-other}
+
+**Generative LLMs as coders.** Generative LLMs change between versions, and most have no peer-reviewed evaluation on coding email.
+
+**Neurobiber, MAT, LIWC, pseudobibeR and Mantash and Evert's model.** Neurobiber's [@alkiek2025] predictions point to no words in the text. MAT [@nini2017] is a Windows program outside Python that covers only the first 400 tokens of each text by default. LIWC is proprietary and has no grammatical features [@buljan2020]. pseudobibeR and geometric multivariate analysis [@evert2023] are in R, and @mantash2026 released no code.
+
+**Dialogue act taggers trained on spoken dialogue.** The SILICONE benchmark [@chapuis2020] gathers spoken dialogue corpora such as Switchboard, and email corpora annotated with dialogue acts exist.
+
+**Emotion and sentiment models.** Their training data are reviews and social media posts, and the CITF emails hold little emotion or sentiment of the kind those models measure.
+
+# Links {.unnumbered}
+
+**Threading.**
+
+- IRC disentanglement corpus and model: [irc-disentanglement](https://github.com/jkkummerfeld/irc-disentanglement)
+- Sentence-BERT: [sentence-transformers](https://github.com/UKPLab/sentence-transformers)
+
+**Zoning.**
+
+- Chipmunk: [Chipmunk code](https://github.com/webis-de/acl20-crawling-mailing-lists)
+- [Quagga](https://github.com/TimRepke/Quagga)
+
+**Segmentation.**
+
+- SaT: [wtpsplit](https://github.com/segment-any-text/wtpsplit)
+- spaCy sentencizer: [Sentencizer](https://spacy.io/api/sentencizer)
+
+**Language.**
+
+- [GlotLID](https://github.com/cisnlp/GlotLID)
+- OPUS-MT French to English: [opus-mt-fr-en](https://huggingface.co/Helsinki-NLP/opus-mt-fr-en)
+
+**De-identification.**
+
+- [Presidio](https://github.com/data-privacy-stack/presidio)
+- GLiNER2-PII: [GLiNER2](https://github.com/fastino-ai/GLiNER2)
+
+**Detecting actors, objects and events.**
+
+- spaCy EntityRuler: [EntityRuler](https://spacy.io/api/entityruler)
+- [GLiNER](https://github.com/urchade/GLiNER)
+- Maverick: [maverick-coref](https://github.com/SapienzaNLP/maverick-coref)
+
+**Gender.**
+
+- [nomquamgender](https://github.com/ianvanbuskirk/nomquamgender)
+- gender_guesser: [gender-guesser](https://pypi.org/project/gender-guesser/)
+
+**Rhetoric.**
+
+- Rhetoric workflow: [rhetorical groups note](https://zackbatist.info/CITF-emails/notes/rhetorical-groups/)
+- DocuScope assessment: [DocuScope assessment page](https://zackbatist.info/CITF-emails/coding/rhetoric/tests/docuscope/)
+- [MFTE](https://github.com/mshakirDr/MFTE)
+- Politeness strategies: [ConvoKit](https://convokit.cornell.edu/documentation/politenessStrategies.html)
+- Biber's 1988 dimensions: [pybiber](https://browndw.github.io/pybiber)
+- DocuScope: [en_docusco_spacy](https://huggingface.co/browndw/en_docusco_spacy)
+- Certainty model: [Certainty project](https://blablablab.si.umich.edu/projects/certainty/)
+- Formality ranker: [formality-ranker](https://huggingface.co/s-nlp/mdeberta-base-formality-ranker)
+- TyDiP: [tydip](https://github.com/genius1237/tydip)
+
+**Functions.**
+
+- NLI classifiers: [zeroshot-classifier](https://github.com/MoritzLaurer/zeroshot-classifier)
+- SetFit: [setfit](https://github.com/huggingface/setfit)
+- [small-text](https://github.com/webis-de/small-text)
+
+**Actions.**
+
+- ISO 24617-2: [ISO 24617-2:2020](https://www.iso.org/standard/76443.html)
+- ISO dialogue act tagger: [DialogueAct-Tagger](https://github.com/ColingPaper2018/DialogueAct-Tagger)
+- [Speech act project](https://ntunlpsg.github.io/project/speech-act/)
+- MailEx: [MailEx code](https://github.com/salokr/Email-Event-Extraction)
+
+**Mixed models.**
+
+- Bambi: [bambi](https://github.com/bambinos/bambi)
+
+**Relational event models.**
+
+- Relational event models: [relevent](https://CRAN.R-project.org/package=relevent)
+- [eventnet](https://github.com/juergenlerner/eventnet)
+
+**Survival analysis.**
+
+- [lifelines](https://github.com/CamDavidsonPilon/lifelines)
+
+**Process mining and sequence analysis.**
+
+- [pm4py](https://pypi.org/project/pm4py/)
+- [TraMineR](https://CRAN.R-project.org/package=TraMineR)
+
+**Other models.**
+
+- Neurobiber: [neurobiber](https://huggingface.co/Blablablab/neurobiber)
+- [MAT](https://sites.google.com/site/multidimensionaltagger/)
+- [pseudobibeR](https://github.com/browndw/pseudobibeR)
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
